@@ -400,20 +400,20 @@
   },
   {
     "id": 20,
-    "status": "want_to_read",
+    "status": "finished",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-03T19:54:00.000Z",
     "title": "Stand Firm and Act Like Men",
     "authors": [
       "Joby Martin",
       "Charles Martin"
     ],
-    "coverUrl": null,
-    "coverCachedPath": null,
-    "spineColor": null,
+    "coverUrl": "https://www.hachettebookgroup.com/wp-content/uploads/2025/10/9781546008217.jpg",
+    "coverCachedPath": "/books/covers/openlibrary-OL44560256W.jpg",
+    "spineColor": "#35594c",
     "source": "openlibrary",
     "sourceId": "OL44560256W",
     "isbn": "9781546008217",
@@ -524,5 +524,47 @@
     "isbn": "9781533667922",
     "year": 2000,
     "pages": 289
+  },
+  {
+    "id": 26,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-03T19:54:00.000Z",
+    "updatedAt": "2026-12-03T19:54:00.000Z",
+    "title": "Get to Work: Seeing Your Daily Grind as God's Good Gift",
+    "authors": [
+      "Jonny Ardavanis"
+    ],
+    "coverUrl": "https://faithgateway.com/cdn/shop/files/9780310371465_1024x.jpg?v=1788166873",
+    "coverCachedPath": "/books/covers/isbn-9780310371465.jpg",
+    "spineColor": "#4f522a",
+    "source": null,
+    "sourceId": null,
+    "isbn": "9780310371465",
+    "year": 2026,
+    "pages": 208
+  },
+  {
+    "id": 27,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-03T19:54:00.000Z",
+    "updatedAt": "2026-12-03T19:54:00.000Z",
+    "title": "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
+    "authors": [
+      "Ray Ortlund"
+    ],
+    "coverUrl": "https://www.wtsbooks.com/cdn/shop/files/718aHjEbGTL_SL1500.jpg",
+    "coverCachedPath": "/books/covers/isbn-9798874905811.jpg",
+    "spineColor": "#dd2a2e",
+    "source": null,
+    "sourceId": null,
+    "isbn": "9798874905811",
+    "year": 2026,
+    "pages": 160
   }
 ]
