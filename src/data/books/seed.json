@@ -158,7 +158,7 @@
       "Joby Martin",
       "Charles Martin"
     ],
-    "status": "want_to_read",
+    "status": "finished",
     "rating": null
   },
   {
@@ -198,6 +198,22 @@
       "JL Collins"
     ],
     "status": "finished",
+    "rating": null
+  },
+  {
+    "title": "Get to Work: Seeing Your Daily Grind as God's Good Gift",
+    "authors": [
+      "Jonny Ardavanis"
+    ],
+    "status": "finished",
+    "rating": null
+  },
+  {
+    "title": "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
+    "authors": [
+      "Ray Ortlund"
+    ],
+    "status": "in_progress",
     "rating": null
   }
 ]

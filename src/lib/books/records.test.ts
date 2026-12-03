@@ -151,10 +151,20 @@ describe("the seeded shelf", () => {
   const books = shelf as Book[];
   const titles = (status: Book["status"]) => shelfBooks(books, status).map((b) => b.title);
 
-  it("puts the photographed books, the newest, before the old tracker list", () => {
-    expect(titles("finished")[0]).toBe("The Simple Path to Wealth");
-    expect(titles("finished").slice(1, 4)).toEqual(["12 Ways Your Phone is Changing You", "Prayer", "The Running Man"]);
-    expect(titles("in_progress")).toEqual(["Knowing God", "The Anxious Generation", "Confessions"]);
+  it("puts the newest undated books before the rest of the tracker list", () => {
+    expect(titles("finished")[0]).toBe("Get to Work: Seeing Your Daily Grind as God's Good Gift");
+    expect(titles("finished").slice(1, 5)).toEqual([
+      "The Simple Path to Wealth",
+      "12 Ways Your Phone is Changing You",
+      "Stand Firm and Act Like Men",
+      "Prayer",
+    ]);
+    expect(titles("in_progress")).toEqual([
+      "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
+      "Knowing God",
+      "The Anxious Generation",
+      "Confessions",
+    ]);
   });
 });
 
