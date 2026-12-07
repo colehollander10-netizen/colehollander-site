@@ -26,12 +26,21 @@ const book = (id: number, status: Book["status"]): Book => ({
 });
 
 describe("Library", () => {
-  it("puts every book on the shelf for its status, and says so when a shelf is empty", () => {
-    const shelves = arrangeShelves([book(1, "in_progress"), ...[2, 3, 4].map((id) => book(id, "finished"))]);
+  it("puts every finished book on the Finished shelf and leaves To read off the page", () => {
+    const shelves = arrangeShelves([
+      book(1, "in_progress"),
+      ...[2, 3, 4].map((id) => book(id, "finished")),
+      book(5, "want_to_read"),
+    ]);
     const html = renderToStaticMarkup(<Library shelves={shelves} covers={{}} />);
     expect(html).toContain('aria-label="Reading now"');
     expect(html).toContain('aria-label="Finished"');
+    expect(html).not.toContain("To read");
+    expect(html).not.toContain("Arrange by");
     expect(html.match(/aria-label="Book \d+, by A\. Writer"/g)).toHaveLength(4);
-    expect(html).toContain("Nothing here right now.");
+    expect(html).not.toContain("Nothing here right now.");
+    expect(html).toContain("Book 2, by A. Writer");
+    expect(html).toContain("Book 3, by A. Writer");
+    expect(html).toContain("Book 4, by A. Writer");
   });
 });

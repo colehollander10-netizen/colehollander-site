@@ -9,7 +9,7 @@ import { reveal } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Books · Cole Hollander",
-  description: "What Cole Hollander is reading, has finished, and wants to read.",
+  description: "What Cole Hollander is reading and has finished.",
 };
 
 // Books sent through /api/intake show up within a minute; the intake also

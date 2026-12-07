@@ -131,15 +131,16 @@ describe("shelves", () => {
     expect(shelfBooks(books, "want_to_read").map((b) => b.id)).toEqual([4, 3]);
   });
 
-  it("has the three shelves in order, each holding every book of its status", () => {
+  it("has Reading now and Finished, each holding every book of its status, and leaves To read off the page", () => {
     const books = Array.from({ length: 20 }, (_, i) => finished(i + 1, `2026-01-${String(i + 1).padStart(2, "0")}`));
-    const shelves = arrangeShelves([...books, book({ id: 99 })]);
+    const toRead = book({ id: 50, status: "want_to_read" });
+    const shelves = arrangeShelves([...books, book({ id: 99 }), toRead]);
     expect(shelves.map((s) => [s.title, s.books.length])).toEqual([
       ["Reading now", 1],
       ["Finished", 20],
-      ["To read", 0],
     ]);
     expect(shelves[1].books.map((b) => b.id)).toEqual(Array.from({ length: 20 }, (_, i) => 20 - i));
+    expect(shelfBooks([...books, toRead], "want_to_read").map((b) => b.id)).toEqual([50]);
   });
 });
 
