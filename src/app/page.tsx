@@ -12,22 +12,21 @@ import { readingStrip } from "@/lib/books/records";
 import { loadBooks } from "@/lib/books/store";
 import { getContributions, getGitHubProfile } from "@/lib/github";
 import { reveal, textLink } from "@/lib/styles";
-import { getBoiseWeather, isWinterSeason } from "@/lib/weather";
+import { getBoiseWeather } from "@/lib/weather";
 
 // Keep in sync with WEATHER_REVALIDATE_SECONDS in src/lib/weather.ts.
 // Next requires this to be a literal so the segment config can be analyzed.
 export const revalidate = 600;
 
 export default async function Home() {
-  const winter = isWinterSeason();
   const [github, contributions, books, weather] = await Promise.all([
     getGitHubProfile(),
     getContributions(),
     loadBooks(),
-    winter ? getBoiseWeather() : Promise.resolve(null),
+    getBoiseWeather(),
   ]);
   // Month and year in Boise. The page revalidates about every 10 minutes so
-  // the December weather line stays current and turns off in January.
+  // the weather line stays current.
   const updated = new Date().toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
@@ -37,8 +36,10 @@ export default async function Home() {
   return (
     <main className="mx-auto w-full max-w-[34rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:text-sm sm:pt-32">
       <Snowfall
-        snowing={Boolean(winter && weather?.snowing)}
-        intensity={weather?.intensity ?? null}
+        snowing={Boolean(weather?.snowing)}
+        raining={Boolean(weather?.raining)}
+        snowIntensity={weather?.snowIntensity ?? null}
+        rainIntensity={weather?.rainIntensity ?? null}
       />
       <header className={reveal}>
         <div className="mb-10">

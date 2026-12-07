@@ -3,11 +3,13 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-import type { SnowIntensity } from "@/lib/weather";
+import type { RainIntensity, SnowIntensity } from "@/lib/weather";
 
 type SnowfallProps = {
   snowing: boolean;
-  intensity: SnowIntensity | null;
+  raining: boolean;
+  snowIntensity: SnowIntensity | null;
+  rainIntensity: RainIntensity | null;
 };
 
 function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
@@ -129,9 +131,132 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
   );
 }
 
-function SnowfallInner({ snowing, intensity }: SnowfallProps) {
+
+function RainCanvas({ intensity }: { intensity: RainIntensity }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    const count = intensity === "light" ? 22 : 40;
+
+    type Drop = {
+      x: number;
+      y: number;
+      len: number;
+      speed: number;
+      slant: number;
+      width: number;
+      opacity: number;
+    };
+
+    let drops: Drop[] = [];
+
+    const spawn = (scatter: boolean): Drop => ({
+      x: Math.random() * width,
+      y: scatter ? Math.random() * height : -18,
+      len: 8 + Math.random() * 10,
+      speed: 320 + Math.random() * 180,
+      slant: 0.18 + Math.random() * 0.08,
+      width: 0.7 + Math.random() * 0.4,
+      opacity: 0.38 + Math.random() * 0.28,
+    });
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    drops = Array.from({ length: count }, () => spawn(true));
+
+    let frame = 0;
+    let last = performance.now();
+    let running = true;
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const tick = (now: number) => {
+      if (!running) return;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+      const isDark = dark.matches;
+      ctx.lineCap = "round";
+
+      for (const drop of drops) {
+        drop.y += drop.speed * dt;
+        drop.x += drop.slant * drop.speed * dt;
+        if (drop.y - drop.len > height + 4) Object.assign(drop, spawn(false));
+        if (drop.x > width + 12) drop.x = -12;
+        if (drop.x < -12) drop.x = width + 12;
+
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x + drop.slant * drop.len, drop.y + drop.len);
+        ctx.lineWidth = drop.width;
+        if (isDark) {
+          ctx.strokeStyle = `rgba(186, 205, 222, ${drop.opacity * 0.85})`;
+        } else {
+          ctx.strokeStyle = `rgba(90, 115, 140, ${drop.opacity})`;
+        }
+        ctx.stroke();
+      }
+
+      frame = requestAnimationFrame(tick);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        running = false;
+        cancelAnimationFrame(frame);
+        return;
+      }
+      running = true;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibility);
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [intensity]);
+
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-20"
+    />
+  );
+}
+
+function SnowfallInner({
+  snowing,
+  raining,
+  snowIntensity,
+  rainIntensity,
+}: SnowfallProps) {
   const params = useSearchParams();
-  const forced = params.get("snow") === "1";
+  const forcedSnow = params.get("snow") === "1";
+  const forcedRain = params.get("rain") === "1";
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -143,9 +268,14 @@ function SnowfallInner({ snowing, intensity }: SnowfallProps) {
   }, []);
 
   if (reduced) return null;
-  if (!forced && !snowing) return null;
-
-  return <SnowCanvas intensity={intensity ?? "steady"} />;
+  // ?snow=1 wins if both overrides are present.
+  if (forcedSnow || (!forcedRain && snowing)) {
+    return <SnowCanvas intensity={snowIntensity ?? "steady"} />;
+  }
+  if (forcedRain || raining) {
+    return <RainCanvas intensity={rainIntensity ?? "steady"} />;
+  }
+  return null;
 }
 
 export function Snowfall(props: SnowfallProps) {

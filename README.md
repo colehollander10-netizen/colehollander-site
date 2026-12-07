@@ -1,6 +1,6 @@
 # colehollander.com
 
-The source for [colehollander.com](https://colehollander.com). Next.js on Vercel, Tailwind, shadcn/ui, Geist. Pages are prerendered; the homepage revalidates about every 10 minutes so the December Boise weather line stays current. The bookshelf intake is the one server route. Deploys use Node.js 24.x (`engines.node` in `package.json`).
+The source for [colehollander.com](https://colehollander.com). Next.js on Vercel, Tailwind, shadcn/ui, Geist. Pages are prerendered; the homepage revalidates about every 10 minutes so the Boise weather line stays current. The bookshelf intake is the one server route. Deploys use Node.js 24.x (`engines.node` in `package.json`).
 
 ```bash
 pnpm install
@@ -14,7 +14,7 @@ Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from
 
 ## Homepage
 
-In December (America/Boise), a muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. If the weather code is snow, a sparse snowfall plays over the page (paused when the tab is hidden, and never shown when the visitor prefers reduced motion). `?snow=1` forces the snow on, for previews. The whole treatment turns off in January. The logic lives in `src/lib/weather.ts`.
+A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. If it is snowing, a sparse snowfall plays over the page; if it is raining, a light rain streak field does. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews. The logic lives in `src/lib/weather.ts`.
 
 The Boise State mark in `public/boise-state-mark.png` is the official B from [boisestate.edu](https://www.boisestate.edu/) (`/wp-content/themes/core/img/theme/logos/boisestate-b-logo.svg`). Hovering the name (it is styled like a link, but is not one) bursts the official Bronco head from `public/bronco-head.png`.
 

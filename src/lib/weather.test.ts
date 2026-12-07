@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  RAIN_CODES,
   SNOW_CODES,
   conditionFor,
+  isRaining,
   isSnowing,
-  isWinterSeason,
+  rainIntensity,
   snowIntensity,
   weatherLine,
 } from "./weather";
@@ -67,17 +69,36 @@ describe("weatherLine", () => {
   });
 });
 
-describe("isWinterSeason", () => {
-  it("is only active in December, America/Boise", () => {
-    // December 1, 00:00 in Boise is 07:00 UTC (MST, UTC-7).
-    expect(isWinterSeason(new Date("2026-12-01T07:00:00Z"))).toBe(true);
-    expect(isWinterSeason(new Date("2026-12-15T12:00:00-07:00"))).toBe(true);
-    expect(isWinterSeason(new Date("2026-12-31T23:59:59-07:00"))).toBe(true);
+describe("isRaining and rainIntensity", () => {
+  it("treats rain, drizzle, and thunderstorm codes as rain", () => {
+    for (const code of RAIN_CODES) {
+      expect(isRaining(code)).toBe(true);
+    }
+  });
 
-    // Still November 30 in Boise, one minute earlier.
-    expect(isWinterSeason(new Date("2026-12-01T06:59:00Z"))).toBe(false);
-    // January 1, 00:00 in Boise.
-    expect(isWinterSeason(new Date("2027-01-01T07:00:00Z"))).toBe(false);
-    expect(isWinterSeason(new Date("2026-06-15T12:00:00-06:00"))).toBe(false);
+  it("does not treat clear sky or snow as rain", () => {
+    expect(isRaining(0)).toBe(false);
+    expect(isRaining(3)).toBe(false);
+    expect(isRaining(45)).toBe(false);
+    expect(isRaining(71)).toBe(false);
+    expect(isRaining(85)).toBe(false);
+    expect(rainIntensity(0)).toBeNull();
+    expect(rainIntensity(73)).toBeNull();
+  });
+
+  it("uses a lighter field for drizzle and slight rain", () => {
+    expect(rainIntensity(51)).toBe("light");
+    expect(rainIntensity(53)).toBe("light");
+    expect(rainIntensity(55)).toBe("light");
+    expect(rainIntensity(56)).toBe("light");
+    expect(rainIntensity(57)).toBe("light");
+    expect(rainIntensity(61)).toBe("light");
+    expect(rainIntensity(80)).toBe("light");
+    expect(rainIntensity(63)).toBe("steady");
+    expect(rainIntensity(65)).toBe("steady");
+    expect(rainIntensity(81)).toBe("steady");
+    expect(rainIntensity(82)).toBe("steady");
+    expect(rainIntensity(95)).toBe("steady");
+    expect(rainIntensity(99)).toBe("steady");
   });
 });

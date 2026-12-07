@@ -5,20 +5,6 @@ const BOISE_TIME_ZONE = "America/Boise";
 /** How often the homepage may refresh Boise weather, in seconds. */
 export const WEATHER_REVALIDATE_SECONDS = 600;
 
-/**
- * The winter treatment (the weather line and any snowfall) is only active
- * in December, America/Boise time. This is the one date check.
- */
-export function isWinterSeason(now: Date = new Date()): boolean {
-  const month = new Intl.DateTimeFormat("en-US", {
-    month: "numeric",
-    timeZone: BOISE_TIME_ZONE,
-  })
-    .formatToParts(now)
-    .find((part) => part.type === "month")?.value;
-  return month === "12";
-}
-
 /** WMO weather codes where snow is falling, including snow showers. */
 export const SNOW_CODES = [71, 73, 75, 77, 85, 86] as const;
 
@@ -27,7 +13,9 @@ const LIGHT_SNOW_CODES = new Set([71, 77, 85]);
 
 const SNOW_CODE_SET = new Set<number>(SNOW_CODES);
 
-export type SnowIntensity = "light" | "steady";
+export type PrecipIntensity = "light" | "steady";
+export type SnowIntensity = PrecipIntensity;
+export type RainIntensity = PrecipIntensity;
 
 export function isSnowing(code: number): boolean {
   return SNOW_CODE_SET.has(code);
@@ -36,6 +24,25 @@ export function isSnowing(code: number): boolean {
 export function snowIntensity(code: number): SnowIntensity | null {
   if (!isSnowing(code)) return null;
   return LIGHT_SNOW_CODES.has(code) ? "light" : "steady";
+}
+
+/** Rain, drizzle, and thunderstorms. */
+export const RAIN_CODES = [
+  51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99,
+] as const;
+
+/** Drizzle and slight rain get a lighter streak field. */
+const LIGHT_RAIN_CODES = new Set([51, 53, 55, 56, 57, 61, 80]);
+
+const RAIN_CODE_SET = new Set<number>(RAIN_CODES);
+
+export function isRaining(code: number): boolean {
+  return RAIN_CODE_SET.has(code);
+}
+
+export function rainIntensity(code: number): RainIntensity | null {
+  if (!isRaining(code)) return null;
+  return LIGHT_RAIN_CODES.has(code) ? "light" : "steady";
 }
 
 /** Short, lowercase condition words for the homepage line. */
@@ -100,7 +107,9 @@ export type BoiseWeather = {
   weatherCode: number;
   line: string;
   snowing: boolean;
-  intensity: SnowIntensity | null;
+  raining: boolean;
+  snowIntensity: SnowIntensity | null;
+  rainIntensity: RainIntensity | null;
 };
 
 type OpenMeteoCurrent = {
@@ -142,7 +151,9 @@ export async function getBoiseWeather(): Promise<BoiseWeather | null> {
       weatherCode: code,
       line: weatherLine(temperatureF, code),
       snowing: isSnowing(code),
-      intensity: snowIntensity(code),
+      raining: isRaining(code),
+      snowIntensity: snowIntensity(code),
+      rainIntensity: rainIntensity(code),
     };
   } catch {
     return null;
