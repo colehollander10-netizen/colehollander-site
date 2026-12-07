@@ -50,8 +50,16 @@ export default async function Home() {
           merchants automate order management.
         </p>
         <p>
-          I build the knowledge base, internal AI tools, and the systems
-          behind how the team works.
+          I build the{" "}
+          <a
+            href="https://help.orderdesk.com"
+            className={textLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            knowledge base
+          </a>
+          , internal AI tools, and the systems behind how the team works.
         </p>
         <ReadingStrip books={readingStrip(books)} />
         <p>
