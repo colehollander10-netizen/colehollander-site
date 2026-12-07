@@ -16,14 +16,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://colehollander.com"),
   title: "Cole Hollander",
-  description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
+  description: "AI Operations Specialist at Order Desk. I build the knowledge base, internal AI tools, and the systems behind how the team works.",
   openGraph: {
     title: "Cole Hollander",
-    description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
+    description: "AI Operations Specialist at Order Desk. I build the knowledge base, internal AI tools, and the systems behind how the team works.",
     url: "https://colehollander.com",
   },
   // The image itself comes from opengraph-image.tsx; X needs the large card.
   twitter: { card: "summary_large_image" },
+  verification: {
+    google: "wpr6R1JxWMZTzcgRE0suPdIOPmUHk-ZggK4tpCt_BiM",
+  },
 };
 
 export const viewport: Viewport = {

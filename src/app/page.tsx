@@ -3,7 +3,6 @@ import { Portrait } from "@/components/portrait";
 import { Profiles } from "@/components/profiles";
 import { ShipEgg } from "@/components/ship-egg";
 import { Toaster } from "@/components/ui/sonner";
-import { AiUsage } from "@/components/ai-usage";
 import { ReadingStrip } from "@/components/reading-strip";
 import { SiteNav } from "@/components/site-nav";
 
@@ -11,8 +10,6 @@ import { readingStrip } from "@/lib/books/records";
 import { loadBooks } from "@/lib/books/store";
 import { getContributions, getGitHubProfile } from "@/lib/github";
 import { reveal, textLink } from "@/lib/styles";
-import { usageWindow } from "@/lib/usage";
-import { loadUsage } from "@/lib/usage-data";
 
 export default async function Home() {
   const [github, contributions, books] = await Promise.all([
@@ -20,8 +17,6 @@ export default async function Home() {
     getContributions(),
     loadBooks(),
   ]);
-  const usage = loadUsage();
-  const usageDays = usageWindow(usage.days);
   // The page is prerendered, so this is the date of the last deploy. The
   // reading strip is from then too; /books itself updates within a minute.
   const updated = new Date().toLocaleDateString("en-US", {
@@ -52,19 +47,11 @@ export default async function Home() {
         <p>
           I’m an AI Operations Specialist at{" "}
           <OrderDeskLink className={textLink} />, where we help
-          merchants automate order management across hundreds of ecommerce
-          services.
+          merchants automate order management.
         </p>
         <p>
-          I test{" "}
-          <AiUsage
-            days={usageDays}
-            models={usage.models}
-            className={textLink}
-          >
-            new AI models
-          </AiUsage>{" "}
-          and build practical tools that help the Order Desk team work faster.
+          I build the knowledge base, internal AI tools, and the systems
+          behind how the team works.
         </p>
         <ReadingStrip books={readingStrip(books)} />
         <p>
