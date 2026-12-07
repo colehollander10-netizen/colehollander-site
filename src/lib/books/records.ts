@@ -1,6 +1,5 @@
 import { authorMatches, fold, mainTitle, normalizeTitle } from "./match";
-import { colorOrder } from "./color";
-import { lastName, spineColor, spineWidth } from "./spine";
+import { spineColor, spineWidth } from "./spine";
 import type { Book, BookSource, BookStatus } from "./types";
 
 // "finished", "started", "to read"… -> a status, or null when the caption
@@ -68,9 +67,6 @@ export const SHELF_TITLES: Record<BookStatus, string> = {
   want_to_read: "To read",
 };
 
-// Most recently finished first; the rest are behind "Show all".
-export const FINISHED_SHOWN = 12;
-
 const shelfDate: Record<BookStatus, (b: Book) => string | null> = {
   in_progress: (b) => b.startDate,
   finished: (b) => b.finishDate,
@@ -86,38 +82,17 @@ export function shelfBooks(books: Book[], status: BookStatus): Book[] {
     .sort((a, b) => (date(b) ?? "").localeCompare(date(a) ?? "") || b.id - a.id);
 }
 
+// The two shelves the /books page shows. Want-to-read books stay in the
+// list (and the intake can still add them); they are just not on the page.
 export function arrangeShelves(books: Book[]) {
-  return (["in_progress", "finished", "want_to_read"] as const).map((status) => ({
+  return (["in_progress", "finished"] as const).map((status) => ({
     status,
     title: SHELF_TITLES[status],
     books: shelfBooks(books, status),
-    shown: status === "finished" ? FINISHED_SHOWN : null,
   }));
 }
 
 export type Shelf = ReturnType<typeof arrangeShelves>[number];
-
-export const ARRANGEMENTS = [
-  ["recent", "Recent"],
-  ["color", "Color"],
-  ["length", "Length"],
-  ["author", "Author"],
-] as const;
-export type Arrangement = (typeof ARRANGEMENTS)[number][0];
-
-// A shelf's books in the order the visitor picked. "recent" is the shelf's
-// own order; books with no page count go to the end of "length".
-export function arrange(books: Book[], by: Arrangement): Book[] {
-  const author = (b: Book) => lastName(b.authors[0] ?? "") ?? "";
-  const order: Record<Arrangement, ((a: Book, b: Book) => number) | null> = {
-    recent: null,
-    color: (a, b) => colorOrder(spineColor(a)) - colorOrder(spineColor(b)),
-    length: (a, b) => (a.pages ?? 1e9) - (b.pages ?? 1e9),
-    author: (a, b) => author(a).localeCompare(author(b)) || a.title.localeCompare(b.title),
-  };
-  const compare = order[by];
-  return compare ? books.toSorted(compare) : books;
-}
 
 // The spines in the homepage's "Reading now" strip.
 export const STRIP_MAX = 6;
