@@ -5,11 +5,13 @@ import { useRef } from "react";
 
 const BURST_MS = 1200;
 const THROTTLE_MS = 1800;
-const HORSE_MIN = 16;
-const HORSE_MAX = 24;
+const PARTICLE_MIN = 16;
+const PARTICLE_MAX = 24;
+const SIZE_MIN = 24;
+const SIZE_MAX = 40;
 
-type Horse = {
-  el: HTMLSpanElement;
+type Particle = {
+  el: HTMLImageElement;
   x: number;
   y: number;
   vx: number;
@@ -32,19 +34,21 @@ function burstFrom(origin: DOMRect) {
 
   const ox = origin.left + origin.width / 2;
   const oy = origin.top + origin.height / 2;
-  const count = HORSE_MIN + Math.floor(Math.random() * (HORSE_MAX - HORSE_MIN + 1));
-  const horses: Horse[] = [];
+  const count =
+    PARTICLE_MIN + Math.floor(Math.random() * (PARTICLE_MAX - PARTICLE_MIN + 1));
+  const particles: Particle[] = [];
 
   for (let i = 0; i < count; i++) {
-    const el = document.createElement("span");
-    el.textContent = "🐎";
-    const size = 16 + Math.random() * 14;
-    el.style.cssText = `position:absolute;left:0;top:0;font-size:${size}px;line-height:1;will-change:transform,opacity`;
+    const el = document.createElement("img");
+    el.src = "/bronco-head.png";
+    el.alt = "";
+    const size = SIZE_MIN + Math.random() * (SIZE_MAX - SIZE_MIN);
+    el.style.cssText = `position:absolute;left:0;top:0;width:${size}px;height:auto;will-change:transform,opacity`;
     layer.appendChild(el);
 
     const angle = Math.random() * Math.PI * 2;
     const speed = 260 + Math.random() * 440;
-    horses.push({
+    particles.push({
       el,
       x: ox,
       y: oy,
@@ -60,13 +64,15 @@ function burstFrom(origin: DOMRect) {
   const tick = (now: number) => {
     const t = (now - start) / 1000;
     const duration = BURST_MS / 1000;
-    const fade = Math.max(0, 1 - t / duration);
-    for (const horse of horses) {
-      const x = horse.x + horse.vx * t;
-      const y = horse.y + horse.vy * t + 0.5 * horse.gravity * t * t;
-      const rot = horse.rot + horse.vr * t;
-      horse.el.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
-      horse.el.style.opacity = String(fade);
+    // Stay fully opaque through the first half, then fade out.
+    const fadeStart = duration * 0.55;
+    const fade = t < fadeStart ? 1 : Math.max(0, 1 - (t - fadeStart) / (duration - fadeStart));
+    for (const particle of particles) {
+      const x = particle.x + particle.vx * t;
+      const y = particle.y + particle.vy * t + 0.5 * particle.gravity * t * t;
+      const rot = particle.rot + particle.vr * t;
+      particle.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg)`;
+      particle.el.style.opacity = String(fade);
     }
     if (t < duration) {
       requestAnimationFrame(tick);
@@ -78,34 +84,29 @@ function burstFrom(origin: DOMRect) {
 }
 
 export function BoiseStateLink({ className }: { className: string }) {
-  const linkRef = useRef<HTMLAnchorElement>(null);
+  const rootRef = useRef<HTMLSpanElement>(null);
   const lastBurst = useRef(0);
 
   const celebrate = () => {
     if (prefersReducedMotion()) return;
     const now = performance.now();
     if (now - lastBurst.current < THROTTLE_MS) return;
-    const origin = linkRef.current?.getBoundingClientRect();
+    const origin = rootRef.current?.getBoundingClientRect();
     if (!origin) return;
     lastBurst.current = now;
     burstFrom(origin);
   };
 
   return (
-    <a
-      ref={linkRef}
-      href="https://www.boisestate.edu"
+    <span
+      ref={rootRef}
+      tabIndex={0}
+      aria-label="Boise State"
       data-bronco-link=""
-      className={`${className} group/bsu relative`}
+      className={`${className} relative cursor-default`}
       onMouseEnter={celebrate}
       onFocus={celebrate}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2.5 -translate-x-1/2 rounded-md bg-[#0033A0] px-1.5 py-1 text-[10px] leading-none font-semibold tracking-wide whitespace-nowrap text-white no-underline opacity-0 shadow-sm ring-1 ring-[#FC6D27]/90 transition-opacity duration-100 group-hover/bsu:opacity-100 group-hover/bsu:delay-100 group-hover/bsu:duration-200 group-focus-visible/bsu:opacity-100"
-      >
-        Go Broncos!
-      </span>
       <Image
         src="/boise-state-mark.png"
         alt=""
@@ -114,6 +115,6 @@ export function BoiseStateLink({ className }: { className: string }) {
         className="mr-1 inline-block size-3.5 -translate-y-px rounded"
       />
       Boise State
-    </a>
+    </span>
   );
 }
