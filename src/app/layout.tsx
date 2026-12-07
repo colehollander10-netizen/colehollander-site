@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   },
   // The image itself comes from opengraph-image.tsx; X needs the large card.
   twitter: { card: "summary_large_image" },
+  verification: {
+    google: "wpr6R1JxWMZTzcgRE0suPdIOPmUHk-ZggK4tpCt_BiM",
+  },
 };
 
 export const viewport: Viewport = {
