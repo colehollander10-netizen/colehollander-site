@@ -4,6 +4,7 @@ import { LazyMotion, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { reveal, revealDelay } from "@/lib/motion";
+import { RubiksCube } from "./rubiks-cube";
 import styles from "./bookshelf.module.css";
 
 // Load layout-projection features only once the bookshelf approaches the
@@ -59,6 +60,8 @@ export interface BookshelfProps {
   liftAmount?: number;
   /** Optional once-only entrance for shelves below the fold. */
   revealOnScroll?: boolean;
+  /** Sit a Rubik's cube on the shelf and lean the closed spines against it. */
+  leanOnCube?: boolean;
   className?: string;
 }
 
@@ -105,6 +108,7 @@ export function Bookshelf({
   coverUnavailableMessage = "Cover unavailable",
   liftAmount = 10,
   revealOnScroll = false,
+  leanOnCube = false,
   className,
 }: BookshelfProps) {
   const [selectedId, setSelectedId] = useState<string | null>(() =>
@@ -220,6 +224,7 @@ export function Bookshelf({
       role="group"
       aria-label={label}
       className={cn(styles.shelf, className)}
+      data-lean-on-cube={leanOnCube ? "true" : undefined}
       onPointerEnter={triggerDomMaxLoad}
       onFocusCapture={triggerDomMaxLoad}
     >
@@ -249,6 +254,7 @@ export function Bookshelf({
                     })
                   : { initial: false })}
               >
+                <span className={styles.lean} data-open={active} style={bookStyle}>
                 <m.button
                   type="button"
                   layout="position"
@@ -326,9 +332,11 @@ export function Bookshelf({
                     </m.span>
                   </m.span>
                 </m.button>
+                </span>
               </m.div>
             );
           })}
+          {leanOnCube ? <RubiksCube className={styles.cube} /> : null}
         </div>
       </div>
       <div className={styles.baseline} aria-hidden="true" />

@@ -23,6 +23,7 @@ export function Library({ shelves, covers }: { shelves: Shelf[]; covers: Record<
             books={shelf.books.map((book) => toShelfBook(book, covers[book.id] ?? DEFAULT_COVER))}
             label={shelf.title}
             emptyMessage="Nothing here right now."
+            leanOnCube={shelf.status === "in_progress"}
             className="-mx-6"
           />
         </section>

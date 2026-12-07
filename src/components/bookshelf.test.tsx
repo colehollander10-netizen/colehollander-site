@@ -43,4 +43,21 @@ describe("Library", () => {
     expect(html).toContain("Book 3, by A. Writer");
     expect(html).toContain("Book 4, by A. Writer");
   });
+
+  it("leans the Reading now spines against a Rubik's cube and leaves Finished upright", () => {
+    const shelves = arrangeShelves([
+      book(1, "in_progress"),
+      book(2, "finished"),
+    ]);
+    const html = renderToStaticMarkup(<Library shelves={shelves} covers={{}} />);
+    const reading = html.slice(
+      html.indexOf('aria-label="Reading now"'),
+      html.indexOf('aria-label="Finished"'),
+    );
+    const finished = html.slice(html.indexOf('aria-label="Finished"'));
+    expect(reading).toContain('data-lean-on-cube="true"');
+    expect(reading).toContain("data-rubiks-cube");
+    expect(finished).not.toContain('data-lean-on-cube="true"');
+    expect(finished).not.toContain("data-rubiks-cube");
+  });
 });

@@ -144,6 +144,42 @@
   font-size: 10px;
 }
 
+
+.shelf[data-lean-on-cube="true"] {
+  --lean-angle: 10deg;
+}
+
+.lean {
+  display: block;
+  --depth: calc(var(--spine-width) * var(--book-scale));
+  transform-origin: left bottom;
+}
+
+.shelf[data-lean-on-cube="true"] .lean:not([data-open="true"]) {
+  position: relative;
+  /* Drop the lifted bottom-right corner back onto the shelf. */
+  top: calc(sin(var(--lean-angle)) * var(--depth));
+  transform: rotate(var(--lean-angle));
+}
+
+.cube {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  display: block;
+  width: calc(100px * var(--book-scale));
+  height: calc(93.6px * var(--book-scale));
+  margin-left: calc(-16px * var(--book-scale));
+  pointer-events: none;
+  /* Sit on the same shelf line as the spines; the SVG's front edge is the base. */
+  line-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lean {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1 !important;
