@@ -47,12 +47,11 @@ export default async function Home() {
         <p>
           I’m an AI Operations Specialist at{" "}
           <OrderDeskLink className={textLink} />, where we help
-          merchants automate order management across hundreds of ecommerce
-          services.
+          merchants automate order management.
         </p>
         <p>
-          I test new AI models and build practical tools that help the Order
-          Desk team work faster.
+          I build the knowledge base, internal AI tools, and the systems
+          behind how the team works.
         </p>
         <ReadingStrip books={readingStrip(books)} />
         <p>
