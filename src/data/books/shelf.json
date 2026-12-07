@@ -566,5 +566,24 @@
     "isbn": "9798874905811",
     "year": 2026,
     "pages": 160
+  },
+  {
+    "id": 28,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-07T07:26:00.000Z",
+    "updatedAt": "2026-12-07T07:26:00.000Z",
+    "title": "The Bible",
+    "authors": [],
+    "coverUrl": null,
+    "coverCachedPath": null,
+    "spineColor": "#1a1412",
+    "source": null,
+    "sourceId": null,
+    "isbn": null,
+    "year": null,
+    "pages": null
   }
 ]

@@ -157,6 +157,7 @@ describe("the seeded shelf", () => {
       "Prayer",
     ]);
     expect(titles("in_progress")).toEqual([
+      "The Bible",
       "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
       "Knowing God",
       "The Anxious Generation",
