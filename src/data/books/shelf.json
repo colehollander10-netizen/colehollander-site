@@ -585,5 +585,26 @@
     "isbn": null,
     "year": null,
     "pages": null
+  },
+  {
+    "id": 29,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": "2026-12-07",
+    "createdAt": "2026-12-07T07:52:00.000Z",
+    "updatedAt": "2026-12-07T07:52:00.000Z",
+    "title": "A Diary of Private Prayer",
+    "authors": [
+      "John Baillie"
+    ],
+    "coverUrl": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781476754703/a-diary-of-private-prayer-9781476754703_hr.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781476754703.jpg",
+    "spineColor": "#b7dbcf",
+    "source": "openlibrary",
+    "sourceId": "OL24313289W",
+    "isbn": "9781476754703",
+    "year": 2014,
+    "pages": 144
   }
 ]
