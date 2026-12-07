@@ -1,6 +1,6 @@
 # colehollander.com
 
-The source for [colehollander.com](https://colehollander.com). Next.js on Vercel, Tailwind, shadcn/ui, Geist. Pages are prerendered; the bookshelf intake is the one server route. Deploys use Node.js 24.x (`engines.node` in `package.json`).
+The source for [colehollander.com](https://colehollander.com). Next.js on Vercel, Tailwind, shadcn/ui, Geist. Pages are prerendered; the homepage revalidates about every 10 minutes so the December Boise weather line stays current. The bookshelf intake is the one server route. Deploys use Node.js 24.x (`engines.node` in `package.json`).
 
 ```bash
 pnpm install
@@ -10,11 +10,17 @@ pnpm test       # unit tests (Vitest)
 pnpm lint
 ```
 
-Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from orderdesk.com. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
+Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from orderdesk.com; the Boise State B is the official mark from boisestate.edu. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
+
+## Homepage
+
+In December (America/Boise), a muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. If the weather code is snow, a sparse snowfall plays over the page (paused when the tab is hidden, and never shown when the visitor prefers reduced motion). `?snow=1` forces the snow on, for previews. The whole treatment turns off in January. The logic lives in `src/lib/weather.ts`.
+
+The Boise State mark in `public/boise-state-mark.png` is the official B from [boisestate.edu](https://www.boisestate.edu/) (`/wp-content/themes/core/img/theme/logos/boisestate-b-logo.svg`).
 
 ## Bookshelf
 
-`/books` shows two shelves: Reading now and Finished, each newest first (by start date and finish date; undated books follow, most recently added first). Finished always shows every finished book. Want-to-read books stay in the list and can still be added through the intake, but they are not on the page. Each shelf is one row of the [Bookshelf](https://www.akoder.xyz/components/bookshelf) component by Aditya Ojha (`src/components/ui/bookshelf.tsx`, its CSS module, and `src/lib/motion.ts`, installed from the `@akoder/bookshelf` shadcn registry item): a spine lifts on hover, a click opens the flat cover, and a long row scrolls sideways. The homepage links to it from the site nav and from a strip of the Reading now spines; the homepage is only rendered at deploy, so the strip changes on the next deploy.
+`/books` shows two shelves: Reading now and Finished, each newest first (by start date and finish date; undated books follow, most recently added first). Finished always shows every finished book. Want-to-read books stay in the list and can still be added through the intake, but they are not on the page. Each shelf is one row of the [Bookshelf](https://www.akoder.xyz/components/bookshelf) component by Aditya Ojha (`src/components/ui/bookshelf.tsx`, its CSS module, and `src/lib/motion.ts`, installed from the `@akoder/bookshelf` shadcn registry item): a spine lifts on hover, a click opens the flat cover, and a long row scrolls sideways. The homepage links to it from the site nav and from a strip of the Reading now spines; that strip refreshes when the homepage revalidates.
 
 **Art.** The component needs a cover and a spine image for every book. The cover is the cached catalog cover; a book with none gets a cover drawn in its cloth color. Spines are always drawn: `/api/book-art/spine` returns an SVG from the book's color (sampled from its cover), title, and author's last name, 30 to 44px wide (by page count) and 230 to 270px tall (by title), so a book added through the intake has a spine with no extra step. `/api/book-art/cover` draws the coverless fronts. The query string holds everything drawn, so the responses are cached for good. `src/lib/books/shelf.ts` turns a book into what the component takes, and `src/lib/books/cover-size.ts` reads each cached cover's pixel size so an opened book keeps its proportions.
 
