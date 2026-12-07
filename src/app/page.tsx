@@ -6,7 +6,6 @@ import { ShipEgg } from "@/components/ship-egg";
 import { Snowfall } from "@/components/snowfall";
 import { Toaster } from "@/components/ui/sonner";
 import { ReadingStrip } from "@/components/reading-strip";
-import { SiteNav } from "@/components/site-nav";
 
 import { readingStrip } from "@/lib/books/records";
 import { loadBooks } from "@/lib/books/store";
@@ -42,9 +41,6 @@ export default async function Home() {
         rainIntensity={weather?.rainIntensity ?? null}
       />
       <header className={reveal}>
-        <div className="mb-10">
-          <SiteNav current="/" />
-        </div>
         <div className="mb-8">
           <Portrait />
         </div>

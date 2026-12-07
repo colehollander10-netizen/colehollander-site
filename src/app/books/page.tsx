@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { Library } from "@/components/bookshelf";
-import { SiteNav } from "@/components/site-nav";
 import { arrangeShelves } from "@/lib/books/records";
 import { coverSizes } from "@/lib/books/cover-size";
 import { loadBooks } from "@/lib/books/store";
-import { reveal } from "@/lib/styles";
+import { reveal, textLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Books · Cole Hollander",
@@ -23,7 +24,12 @@ export default async function BooksPage() {
   return (
     <main className="mx-auto w-full max-w-[40rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:text-sm sm:pt-32">
       <header className={reveal}>
-        <SiteNav current="/books" />
+        <Link
+          href="/"
+          className={`${textLink} text-muted-foreground`}
+        >
+          ← Back
+        </Link>
         <h1 className="mt-10 -ml-[0.04em] text-[clamp(2.5rem,11vw,3.75rem)] leading-[0.95] font-light tracking-[-0.045em]">
           Books
         </h1>
