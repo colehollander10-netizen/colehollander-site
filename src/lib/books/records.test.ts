@@ -149,8 +149,9 @@ describe("the seeded shelf", () => {
   const titles = (status: Book["status"]) => shelfBooks(books, status).map((b) => b.title);
 
   it("puts the newest undated books before the rest of the tracker list", () => {
-    expect(titles("finished")[0]).toBe("Get to Work: Seeing Your Daily Grind as God's Good Gift");
-    expect(titles("finished").slice(1, 5)).toEqual([
+    expect(titles("finished")[0]).toBe("A Diary of Private Prayer");
+    expect(titles("finished").slice(1, 6)).toEqual([
+      "Get to Work: Seeing Your Daily Grind as God's Good Gift",
       "The Simple Path to Wealth",
       "12 Ways Your Phone is Changing You",
       "Stand Firm and Act Like Men",
