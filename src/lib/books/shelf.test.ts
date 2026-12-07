@@ -68,4 +68,27 @@ describe("the drawn art", () => {
     expect(svg).toContain("You Gotta");
     expect(svg).toContain("STRAIN");
   });
+
+  it("leaves the author off a spine and cover when there is none", () => {
+    const spine = spineSvg({ title: "A Nameless Book", author: "", color: "#24395a" }, 34, 250);
+    expect(spine).toContain("A Nameless Book");
+    expect(spine).not.toContain('opacity=".72"');
+    const cover = coverSvg({ title: "A Nameless Book", author: "", color: "#6e2a26" });
+    expect(cover).toContain("A Nameless");
+    expect(cover).not.toContain('y="540"');
+  });
+
+  it("draws The Bible as a gold-foil leather cover and matching spine", () => {
+    const cover = coverSvg({ title: "The Bible", author: "", color: "#1a1412" });
+    expect(cover).toContain("HOLY");
+    expect(cover).toContain("BIBLE");
+    expect(cover).toContain("#c6a46a");
+    expect(cover).toContain("#1a1412");
+    expect(cover).not.toContain("ESV");
+    expect(cover).not.toContain("King James");
+    const spine = spineSvg({ title: "The Bible", author: "", color: "#1a1412" }, 34, 254);
+    expect(spine).toContain("HOLY BIBLE");
+    expect(spine).toContain("#c6a46a");
+    expect(spine).not.toContain("COMER");
+  });
 });

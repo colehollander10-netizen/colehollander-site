@@ -15,13 +15,6 @@ export function OrderDeskLink({ className }: { className: string }) {
           <Otto armClassName="group-hover/od:animate-[otto-wave_480ms_ease-in-out_300ms_3]" />
         </span>
       </span>
-      {/* Once he is up, Otto hints at the easter egg in ship-egg.tsx. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-full left-full mb-2.5 ml-0.5 rounded-md bg-popover px-1.5 py-1 text-[10px] leading-none whitespace-nowrap text-muted-foreground no-underline opacity-0 shadow-sm ring-1 ring-foreground/10 transition-opacity duration-100 group-hover/od:opacity-100 group-hover/od:delay-500 group-hover/od:duration-200 group-focus-visible/od:opacity-100"
-      >
-        type “ship”
-      </span>
       <Image
         src="/orderdesk-mark.png"
         alt=""
