@@ -82,8 +82,6 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --heat-0: oklch(0.915 0.018 80);
-  --claude: #c15f3c;
-  --cursor: #4a78c2;
   --grain-opacity: 0.055;
   --shelf-wood: oklch(0.72 0.06 65);
 }
@@ -122,8 +120,6 @@
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
     --heat-0: oklch(0.27 0.005 60);
-    --claude: #cf6d4d;
-    --cursor: #6f87e6;
     --grain-opacity: 0.05;
     --shelf-wood: oklch(0.36 0.03 60);
   }

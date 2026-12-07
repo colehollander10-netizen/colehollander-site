@@ -10,7 +10,7 @@ pnpm test       # unit tests (Vitest)
 pnpm lint
 ```
 
-Content lives in `src/app/page.tsx`. The homepage intro and project list are written there. Hovering "new AI models" used to open a token-usage chart fed by snapshots in `src/data/ai-usage/`; that hover is no longer on the page, but the snapshot script (`scripts/ai-usage.mjs`, `pnpm ai-usage`) and the monthly pre-commit hook in `.githooks/pre-commit` are still in the repo. The Order Desk mark in `public/` comes from orderdesk.com. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
+Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from orderdesk.com. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
 
 ## Bookshelf
 

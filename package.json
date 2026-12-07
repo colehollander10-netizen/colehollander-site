@@ -8,10 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "ai-usage": "node scripts/ai-usage.mjs",
     "books": "tsx scripts/books.ts",
-    "books:seed": "tsx scripts/books-seed.ts",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "books:seed": "tsx scripts/books-seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

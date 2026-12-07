@@ -11,29 +11,6 @@ import { loadBooks } from "@/lib/books/store";
 import { getContributions, getGitHubProfile } from "@/lib/github";
 import { reveal, textLink } from "@/lib/styles";
 
-const work = [
-  {
-    name: "Support Agent",
-    blurb:
-      "Helps the support team dig into technical tickets by pulling the ticket, docs, and code together, so nobody has to hunt through five systems.",
-  },
-  {
-    name: "Otto Rabbit",
-    blurb:
-      "Reviews the engineering team’s pull requests and comments when it finds a real problem.",
-  },
-  {
-    name: "Support Skills Test",
-    blurb:
-      "Writes the practice tickets used in support hiring, checked so a model that hasn’t read the help docs gets them wrong.",
-  },
-  {
-    name: "Weekday Support digests",
-    blurb:
-      "Lists stores with failing integrations or appointment booking, so support can follow up before a merchant’s customers notice.",
-  },
-] as const;
-
 export default async function Home() {
   const [github, contributions, books] = await Promise.all([
     getGitHubProfile(),
@@ -73,15 +50,10 @@ export default async function Home() {
           merchants automate order management across hundreds of ecommerce
           services.
         </p>
-        <p>I build the AI tools our teams use at work.</p>
-        <ul className="space-y-5 pt-2">
-          {work.map((item) => (
-            <li key={item.name}>
-              <p>{item.name}</p>
-              <p className="text-muted-foreground">{item.blurb}</p>
-            </li>
-          ))}
-        </ul>
+        <p>
+          I test new AI models and build practical tools that help the Order
+          Desk team work faster.
+        </p>
         <ReadingStrip books={readingStrip(books)} />
         <p>
           You can find me on{" "}

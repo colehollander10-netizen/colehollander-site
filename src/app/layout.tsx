@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://colehollander.com"),
   title: "Cole Hollander",
-  description: "Cole Hollander is an AI Operations Specialist at Order Desk. He builds the AI tools the team uses at work.",
+  description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
   openGraph: {
     title: "Cole Hollander",
-    description: "Cole Hollander is an AI Operations Specialist at Order Desk. He builds the AI tools the team uses at work.",
+    description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
     url: "https://colehollander.com",
   },
   // The image itself comes from opengraph-image.tsx; X needs the large card.
