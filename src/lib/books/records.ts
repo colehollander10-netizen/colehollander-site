@@ -68,9 +68,6 @@ export const SHELF_TITLES: Record<BookStatus, string> = {
   want_to_read: "To read",
 };
 
-// Most recently finished first; the rest are behind "Show all".
-export const FINISHED_SHOWN = 12;
-
 const shelfDate: Record<BookStatus, (b: Book) => string | null> = {
   in_progress: (b) => b.startDate,
   finished: (b) => b.finishDate,
@@ -91,7 +88,6 @@ export function arrangeShelves(books: Book[]) {
     status,
     title: SHELF_TITLES[status],
     books: shelfBooks(books, status),
-    shown: status === "finished" ? FINISHED_SHOWN : null,
   }));
 }
 

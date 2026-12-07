@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-06",
+  "days": [
+    {
+      "date": "2026-10-12",
+      "codex": 0,
+      "claude": 38516035
+    },
+    {
+      "date": "2026-10-13",
+      "codex": 0,
+      "claude": 992863
+    },
+    {
+      "date": "2026-10-14",
+      "codex": 774271,
+      "claude": 1830165
+    },
+    {
+      "date": "2026-10-15",
+      "codex": 240312,
+      "claude": 3752901
+    },
+    {
+      "date": "2026-11-09",
+      "codex": 0,
+      "claude": 304727
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "tool": "claude",
+      "tokens": 45244970
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "tool": "codex",
+      "tokens": 873369
+    },
+    {
+      "model": "codex-auto-review",
+      "tool": "codex",
+      "tokens": 141214
+    },
+    {
+      "model": "claude-fable-5-2",
+      "tool": "claude",
+      "tokens": 67191
+    },
+    {
+      "model": "claude-fable-5-1",
+      "tool": "claude",
+      "tokens": 64750
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "tool": "claude",
+      "tokens": 19780
+    }
+  ],
+  "rows": [
+    {
+      "date": "2026-10-12",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 38516035
+    },
+    {
+      "date": "2026-10-13",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 992863
+    },
+    {
+      "date": "2026-10-14",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 1810385
+    },
+    {
+      "date": "2026-10-14",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 19780
+    },
+    {
+      "date": "2026-10-14",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 633057
+    },
+    {
+      "date": "2026-10-14",
+      "tool": "codex",
+      "model": "codex-auto-review",
+      "tokens": 141214
+    },
+    {
+      "date": "2026-10-15",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 3752901
+    },
+    {
+      "date": "2026-10-15",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 240312
+    },
+    {
+      "date": "2026-11-09",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 172786
+    },
+    {
+      "date": "2026-11-09",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 67191
+    },
+    {
+      "date": "2026-11-09",
+      "tool": "claude",
+      "model": "claude-fable-5-1",
+      "tokens": 64750
+    }
+  ]
+}

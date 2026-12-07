@@ -6,7 +6,6 @@ import {
   arrangeShelves,
   datesForNewBook,
   findDuplicate,
-  FINISHED_SHOWN,
   readingStrip,
   shelfBooks,
   statusChange,
@@ -132,18 +131,15 @@ describe("shelves", () => {
     expect(shelfBooks(books, "want_to_read").map((b) => b.id)).toEqual([4, 3]);
   });
 
-  it("has the three shelves in order, and only Finished is cut to the newest 12", () => {
+  it("has the three shelves in order, each holding every book of its status", () => {
     const books = Array.from({ length: 20 }, (_, i) => finished(i + 1, `2026-01-${String(i + 1).padStart(2, "0")}`));
     const shelves = arrangeShelves([...books, book({ id: 99 })]);
-    expect(shelves.map((s) => [s.title, s.books.length, s.shown])).toEqual([
-      ["Reading now", 1, null],
-      ["Finished", 20, FINISHED_SHOWN],
-      ["To read", 0, null],
+    expect(shelves.map((s) => [s.title, s.books.length])).toEqual([
+      ["Reading now", 1],
+      ["Finished", 20],
+      ["To read", 0],
     ]);
-    expect(FINISHED_SHOWN).toBe(12);
-    expect(shelves[1].books.slice(0, FINISHED_SHOWN).map((b) => b.id)).toEqual(
-      Array.from({ length: 12 }, (_, i) => 20 - i),
-    );
+    expect(shelves[1].books.map((b) => b.id)).toEqual(Array.from({ length: 20 }, (_, i) => 20 - i));
   });
 });
 
@@ -176,8 +172,8 @@ describe("readingStrip", () => {
       book({ id: 3, status: "finished" }),
     ]);
     expect(strip).toEqual([
-      { id: 2, title: "You Gotta Ask", color: expect.any(String), width: 30 },
-      { id: 1, title: "Knowing God", color: "#16130c", width: 40 },
+      { id: 2, title: "You Gotta Ask", color: expect.any(String), width: 34 },
+      { id: 1, title: "Knowing God", color: "#16130c", width: 44 },
     ]);
     expect(CLOTH).toContain(strip[0].color);
   });
