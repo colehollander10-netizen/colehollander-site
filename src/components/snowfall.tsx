@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
+import { useSnowChoice } from "@/lib/snow-choice";
 import type { RainIntensity, SnowIntensity } from "@/lib/weather";
 
 type SnowfallProps = {
@@ -64,14 +65,14 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
     let frame = 0;
     let last = performance.now();
     let running = true;
-    const dark = window.matchMedia("(prefers-color-scheme: dark)");
 
     const tick = (now: number) => {
       if (!running) return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);
-      const isDark = dark.matches;
+      // next-themes keeps .dark on <html> in step with the footer switch.
+      const isDark = document.documentElement.classList.contains("dark");
 
       for (const flake of flakes) {
         flake.phase += dt * 0.55;
@@ -184,14 +185,14 @@ function RainCanvas({ intensity }: { intensity: RainIntensity }) {
     let frame = 0;
     let last = performance.now();
     let running = true;
-    const dark = window.matchMedia("(prefers-color-scheme: dark)");
 
     const tick = (now: number) => {
       if (!running) return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);
-      const isDark = dark.matches;
+      // next-themes keeps .dark on <html> in step with the footer switch.
+      const isDark = document.documentElement.classList.contains("dark");
       ctx.lineCap = "round";
 
       for (const drop of drops) {
@@ -255,7 +256,8 @@ function SnowfallInner({
   rainIntensity,
 }: SnowfallProps) {
   const params = useSearchParams();
-  const forcedSnow = params.get("snow") === "1";
+  const chosenSnow = useSnowChoice();
+  const forcedSnow = chosenSnow || params.get("snow") === "1";
   const forcedRain = params.get("rain") === "1";
   const [reduced, setReduced] = useState(false);
 
@@ -268,7 +270,7 @@ function SnowfallInner({
   }, []);
 
   if (reduced) return null;
-  // ?snow=1 wins if both overrides are present.
+  // The footer's Snow button or ?snow=1 wins over rain and ?rain=1.
   if (forcedSnow || (!forcedRain && snowing)) {
     return <SnowCanvas intensity={snowIntensity ?? "steady"} />;
   }
