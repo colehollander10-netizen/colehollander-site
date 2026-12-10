@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Library } from "@/components/bookshelf";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { arrangeShelves } from "@/lib/books/records";
 import { loadBooks } from "@/lib/books/store";
@@ -28,6 +29,7 @@ export default async function BooksPage() {
       </header>
 
       <Library shelves={shelves} />
+      <SiteFooter />
     </main>
   );
 }

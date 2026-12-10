@@ -10,7 +10,7 @@ pnpm test       # unit tests (Vitest)
 pnpm lint
 ```
 
-Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from orderdesk.com. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
+Content lives in `src/app/page.tsx`. Every page ends with a footer (`src/components/site-footer.tsx`) holding a Light/Dark switch, which follows the system until a visitor picks one (next-themes puts `.dark` on `<html>`), and a Snow toggle that draws falling snow on a canvas (`src/components/snow.tsx`) and remembers the choice in localStorage. The Order Desk mark in `public/` comes from orderdesk.com. The GitHub hover card uses [GitHub Activity](https://rareui.com/components) from [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution), in `src/components/ui/github-activity.tsx`.
 
 ## Bookshelf
 

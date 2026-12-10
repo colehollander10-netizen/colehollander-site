@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-14",
+  "generatedAt": "2026-12-10",
   "days": [
     {
       "date": "2026-08-21",
@@ -178,15 +178,165 @@
     },
     {
       "date": "2026-10-14",
-      "codex": 414826,
+      "codex": 15386585,
       "claude": 52412834
+    },
+    {
+      "date": "2026-10-15",
+      "codex": 4537520,
+      "claude": 2035988
+    },
+    {
+      "date": "2026-10-16",
+      "codex": 12916570,
+      "claude": 0
+    },
+    {
+      "date": "2026-10-20",
+      "codex": 5920046,
+      "claude": 0
+    },
+    {
+      "date": "2026-10-22",
+      "codex": 4767712,
+      "claude": 24974757
+    },
+    {
+      "date": "2026-10-23",
+      "codex": 6206180,
+      "claude": 27109574
+    },
+    {
+      "date": "2026-10-27",
+      "codex": 12436637,
+      "claude": 17468155
+    },
+    {
+      "date": "2026-10-28",
+      "codex": 22874705,
+      "claude": 0
+    },
+    {
+      "date": "2026-10-29",
+      "codex": 23313377,
+      "claude": 0
+    },
+    {
+      "date": "2026-10-30",
+      "codex": 15628632,
+      "claude": 4350909
+    },
+    {
+      "date": "2026-11-03",
+      "codex": 0,
+      "claude": 2255126
+    },
+    {
+      "date": "2026-11-05",
+      "codex": 31431068,
+      "claude": 2957574
+    },
+    {
+      "date": "2026-11-06",
+      "codex": 55696563,
+      "claude": 2993803
+    },
+    {
+      "date": "2026-11-10",
+      "codex": 484457,
+      "claude": 58477068
+    },
+    {
+      "date": "2026-11-11",
+      "codex": 5180573,
+      "claude": 54587340
+    },
+    {
+      "date": "2026-11-12",
+      "codex": 4161824,
+      "claude": 197089647
+    },
+    {
+      "date": "2026-11-17",
+      "codex": 27066706,
+      "claude": 119703217
+    },
+    {
+      "date": "2026-11-18",
+      "codex": 61448384,
+      "claude": 239476319
+    },
+    {
+      "date": "2026-11-19",
+      "codex": 5886662,
+      "claude": 184892079
+    },
+    {
+      "date": "2026-11-20",
+      "codex": 2407856,
+      "claude": 363377015
+    },
+    {
+      "date": "2026-11-23",
+      "codex": 38707847,
+      "claude": 221266644
+    },
+    {
+      "date": "2026-11-24",
+      "codex": 1560546,
+      "claude": 60925154
+    },
+    {
+      "date": "2026-11-25",
+      "codex": 20611846,
+      "claude": 142321669
+    },
+    {
+      "date": "2026-11-27",
+      "codex": 67940544,
+      "claude": 121430016
+    },
+    {
+      "date": "2026-12-01",
+      "codex": 127088816,
+      "claude": 374405370
+    },
+    {
+      "date": "2026-12-02",
+      "codex": 79751441,
+      "claude": 360288436
+    },
+    {
+      "date": "2026-12-03",
+      "codex": 30981136,
+      "claude": 340058241
+    },
+    {
+      "date": "2026-12-04",
+      "codex": 76584937,
+      "claude": 195675742
+    },
+    {
+      "date": "2026-12-08",
+      "codex": 95328414,
+      "claude": 312876318
+    },
+    {
+      "date": "2026-12-09",
+      "codex": 20861146,
+      "claude": 277143781
+    },
+    {
+      "date": "2026-12-10",
+      "codex": 1699135,
+      "claude": 50928235
     }
   ],
   "models": [
     {
       "model": "claude-opus-5-5",
       "tool": "claude",
-      "tokens": 1635028880
+      "tokens": 4773495963
     },
     {
       "model": "gpt-6-astra",
@@ -199,6 +349,21 @@
       "tokens": 561497611
     },
     {
+      "model": "claude-fable-5-2",
+      "tool": "claude",
+      "tokens": 561284104
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "tool": "codex",
+      "tokens": 551433955
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "tool": "codex",
+      "tokens": 530291945
+    },
+    {
       "model": "claude-fable-5-1",
       "tool": "claude",
       "tokens": 298955116
@@ -209,14 +374,9 @@
       "tokens": 231794388
     },
     {
-      "model": "gpt-6.1-sol",
-      "tool": "codex",
-      "tokens": 209639888
-    },
-    {
       "model": "gpt-5.6-luna",
       "tool": "codex",
-      "tokens": 197462511
+      "tokens": 203829538
     },
     {
       "model": "gpt-6-sol",
@@ -226,7 +386,7 @@
     {
       "model": "claude-sonnet-5-5",
       "tool": "claude",
-      "tokens": 82047293
+      "tokens": 134378778
     },
     {
       "model": "claude-opus-5",
@@ -241,7 +401,7 @@
     {
       "model": "claude-haiku-5-5",
       "tool": "claude",
-      "tokens": 943873
+      "tokens": 7929378
     },
     {
       "model": "codex-auto-review",
@@ -985,7 +1145,559 @@
       "date": "2026-10-14",
       "tool": "codex",
       "model": "gpt-6.1-sol",
-      "tokens": 414826
+      "tokens": 11300058
+    },
+    {
+      "date": "2026-10-14",
+      "tool": "codex",
+      "model": "gpt-5.6-luna",
+      "tokens": 4086527
+    },
+    {
+      "date": "2026-10-15",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 2035988
+    },
+    {
+      "date": "2026-10-15",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 4537520
+    },
+    {
+      "date": "2026-10-16",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 12916570
+    },
+    {
+      "date": "2026-10-20",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 5920046
+    },
+    {
+      "date": "2026-10-22",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 24618984
+    },
+    {
+      "date": "2026-10-22",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 355773
+    },
+    {
+      "date": "2026-10-22",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 4767712
+    },
+    {
+      "date": "2026-10-23",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 27109574
+    },
+    {
+      "date": "2026-10-23",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 6206180
+    },
+    {
+      "date": "2026-10-27",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 17468155
+    },
+    {
+      "date": "2026-10-27",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 12436637
+    },
+    {
+      "date": "2026-10-28",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 22874705
+    },
+    {
+      "date": "2026-10-29",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 23313377
+    },
+    {
+      "date": "2026-10-30",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 4350909
+    },
+    {
+      "date": "2026-10-30",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 15628632
+    },
+    {
+      "date": "2026-11-03",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 2255126
+    },
+    {
+      "date": "2026-11-05",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 2957574
+    },
+    {
+      "date": "2026-11-05",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 29150568
+    },
+    {
+      "date": "2026-11-05",
+      "tool": "codex",
+      "model": "gpt-5.6-luna",
+      "tokens": 2280500
+    },
+    {
+      "date": "2026-11-06",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 2993803
+    },
+    {
+      "date": "2026-11-06",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 55696563
+    },
+    {
+      "date": "2026-11-10",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 28576663
+    },
+    {
+      "date": "2026-11-10",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 24738196
+    },
+    {
+      "date": "2026-11-10",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 4888036
+    },
+    {
+      "date": "2026-11-10",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 274173
+    },
+    {
+      "date": "2026-11-10",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 484457
+    },
+    {
+      "date": "2026-11-11",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 28896579
+    },
+    {
+      "date": "2026-11-11",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 25690761
+    },
+    {
+      "date": "2026-11-11",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 5180573
+    },
+    {
+      "date": "2026-11-12",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 133158014
+    },
+    {
+      "date": "2026-11-12",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 54162582
+    },
+    {
+      "date": "2026-11-12",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 9769051
+    },
+    {
+      "date": "2026-11-12",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 4161824
+    },
+    {
+      "date": "2026-11-17",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 94577266
+    },
+    {
+      "date": "2026-11-17",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 22410840
+    },
+    {
+      "date": "2026-11-17",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 2715111
+    },
+    {
+      "date": "2026-11-17",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 27066706
+    },
+    {
+      "date": "2026-11-18",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 163575259
+    },
+    {
+      "date": "2026-11-18",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 75901060
+    },
+    {
+      "date": "2026-11-18",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 52003854
+    },
+    {
+      "date": "2026-11-18",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 9444530
+    },
+    {
+      "date": "2026-11-19",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 155895021
+    },
+    {
+      "date": "2026-11-19",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 27898669
+    },
+    {
+      "date": "2026-11-19",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 1098389
+    },
+    {
+      "date": "2026-11-19",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 5886662
+    },
+    {
+      "date": "2026-11-20",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 325812625
+    },
+    {
+      "date": "2026-11-20",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 34218685
+    },
+    {
+      "date": "2026-11-20",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 3345705
+    },
+    {
+      "date": "2026-11-20",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 2407856
+    },
+    {
+      "date": "2026-11-23",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 213429092
+    },
+    {
+      "date": "2026-11-23",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 6512268
+    },
+    {
+      "date": "2026-11-23",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 1325284
+    },
+    {
+      "date": "2026-11-23",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 38707847
+    },
+    {
+      "date": "2026-11-24",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 58126607
+    },
+    {
+      "date": "2026-11-24",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 2798547
+    },
+    {
+      "date": "2026-11-24",
+      "tool": "codex",
+      "model": "gpt-6.1-sol",
+      "tokens": 1560546
+    },
+    {
+      "date": "2026-11-25",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 121984278
+    },
+    {
+      "date": "2026-11-25",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 20173308
+    },
+    {
+      "date": "2026-11-25",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 164083
+    },
+    {
+      "date": "2026-11-25",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 20611846
+    },
+    {
+      "date": "2026-11-27",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 118244183
+    },
+    {
+      "date": "2026-11-27",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 2954450
+    },
+    {
+      "date": "2026-11-27",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 231383
+    },
+    {
+      "date": "2026-11-27",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 67940544
+    },
+    {
+      "date": "2026-12-01",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 372642607
+    },
+    {
+      "date": "2026-12-01",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 1698148
+    },
+    {
+      "date": "2026-12-01",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 64615
+    },
+    {
+      "date": "2026-12-01",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 127088816
+    },
+    {
+      "date": "2026-12-02",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 359959640
+    },
+    {
+      "date": "2026-12-02",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 328796
+    },
+    {
+      "date": "2026-12-02",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 79751441
+    },
+    {
+      "date": "2026-12-03",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 281613799
+    },
+    {
+      "date": "2026-12-03",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 41493738
+    },
+    {
+      "date": "2026-12-03",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 16708488
+    },
+    {
+      "date": "2026-12-03",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 242216
+    },
+    {
+      "date": "2026-12-03",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 30981136
+    },
+    {
+      "date": "2026-12-04",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 136935025
+    },
+    {
+      "date": "2026-12-04",
+      "tool": "claude",
+      "model": "claude-fable-5-2",
+      "tokens": 58459916
+    },
+    {
+      "date": "2026-12-04",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 280801
+    },
+    {
+      "date": "2026-12-04",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 76584937
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 310485527
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 2052114
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 338677
+    },
+    {
+      "date": "2026-12-08",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 95328414
+    },
+    {
+      "date": "2026-12-09",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 266686082
+    },
+    {
+      "date": "2026-12-09",
+      "tool": "claude",
+      "model": "claude-sonnet-5-5",
+      "tokens": 6902123
+    },
+    {
+      "date": "2026-12-09",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 3555576
+    },
+    {
+      "date": "2026-12-09",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 20861146
+    },
+    {
+      "date": "2026-12-10",
+      "tool": "claude",
+      "model": "claude-opus-5-5",
+      "tokens": 50748334
+    },
+    {
+      "date": "2026-12-10",
+      "tool": "claude",
+      "model": "claude-haiku-5-5",
+      "tokens": 179901
+    },
+    {
+      "date": "2026-12-10",
+      "tool": "codex",
+      "model": "gpt-6.2-sol",
+      "tokens": 1699135
     }
   ]
 }

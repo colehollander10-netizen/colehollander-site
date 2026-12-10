@@ -5,6 +5,7 @@ import { ShipEgg } from "@/components/ship-egg";
 import { Toaster } from "@/components/ui/sonner";
 import { AiUsage } from "@/components/ai-usage";
 import { ReadingStrip } from "@/components/reading-strip";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 
 import { readingStrip } from "@/lib/books/records";
@@ -77,6 +78,7 @@ export default async function Home() {
         </p>
       </section>
 
+      <SiteFooter />
       <ShipEgg />
       <Toaster position="bottom-center" />
     </main>
