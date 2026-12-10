@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Library } from "@/components/bookshelf";
+import { SiteFooter } from "@/components/site-footer";
+import { Snowfall } from "@/components/snowfall";
 import { arrangeShelves } from "@/lib/books/records";
 import { coverSizes } from "@/lib/books/cover-size";
 import { loadBooks } from "@/lib/books/store";
@@ -23,6 +25,8 @@ export default async function BooksPage() {
 
   return (
     <main className="mx-auto w-full max-w-[40rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:text-sm sm:pt-32">
+      {/* No live weather here; only the footer's Snow button or ?snow=1. */}
+      <Snowfall snowing={false} raining={false} snowIntensity={null} rainIntensity={null} />
       <header className={reveal}>
         <Link
           href="/"
@@ -36,6 +40,7 @@ export default async function BooksPage() {
       </header>
 
       <Library shelves={shelves} covers={await coverSizes(books)} />
+      <SiteFooter />
     </main>
   );
 }

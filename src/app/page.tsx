@@ -3,6 +3,7 @@ import { OrderDeskLink } from "@/components/order-desk-link";
 import { Portrait } from "@/components/portrait";
 import { Profiles } from "@/components/profiles";
 import { ShipEgg } from "@/components/ship-egg";
+import { SiteFooter } from "@/components/site-footer";
 import { Snowfall } from "@/components/snowfall";
 import { Toaster } from "@/components/ui/sonner";
 import { ReadingStrip } from "@/components/reading-strip";
@@ -96,6 +97,7 @@ export default async function Home() {
         </p>
       </section>
 
+      <SiteFooter />
       <ShipEgg />
       <Toaster position="bottom-center" />
     </main>

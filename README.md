@@ -16,6 +16,8 @@ Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from
 
 A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. If it is snowing, a sparse snowfall plays over the page; if it is raining, a light rain streak field does. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews. The logic lives in `src/lib/weather.ts`.
 
+Every page ends with a footer (`src/components/site-footer.tsx`) holding a Light/Dark switch and a Snow button. The theme follows the system setting until a visitor picks one; next-themes then puts `.dark` on `<html>`, which the colors, Tailwind's `dark:` styles, and the snowfall all follow. The Snow button turns the snowfall on (like `?snow=1`, on both pages) and is remembered in this browser (`src/lib/snow-choice.ts`).
+
 The Boise State mark in `public/boise-state-mark.png` is the official B from [boisestate.edu](https://www.boisestate.edu/) (`/wp-content/themes/core/img/theme/logos/boisestate-b-logo.svg`). Hovering the name (it is styled like a link, but is not one) bursts the official Bronco head from `public/bronco-head.png`.
 
 ## Bookshelf
