@@ -606,5 +606,258 @@
     "isbn": "9781476754703",
     "year": 2014,
     "pages": 144
+  },
+  {
+    "id": 30,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:40.972Z",
+    "updatedAt": "2026-12-15T23:02:40.972Z",
+    "title": "The Complete Sherlock Holmes Collection",
+    "authors": [
+      "Arthur Conan Doyle"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/13619759-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781802792546.jpg",
+    "spineColor": "#905129",
+    "source": "openlibrary",
+    "sourceId": "OL262554W",
+    "isbn": "9781802792546",
+    "year": 1892,
+    "pages": 1122
+  },
+  {
+    "id": 31,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:41.972Z",
+    "updatedAt": "2026-12-15T23:02:41.972Z",
+    "title": "Tales from Watership Down",
+    "authors": [
+      "Richard Adams"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/12693118-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780745154640.jpg",
+    "spineColor": "#17542b",
+    "source": "openlibrary",
+    "sourceId": "OL2096527W",
+    "isbn": "9780745154640",
+    "year": 1977,
+    "pages": 270
+  },
+  {
+    "id": 32,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:42.972Z",
+    "updatedAt": "2026-12-15T23:02:42.972Z",
+    "title": "Watership Down",
+    "authors": [
+      "Richard Adams"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/15103940-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780140364538.jpg",
+    "spineColor": "#0d90a5",
+    "source": "openlibrary",
+    "sourceId": "OL2096536W",
+    "isbn": "9780140364538",
+    "year": 1972,
+    "pages": 478
+  },
+  {
+    "id": 33,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:43.972Z",
+    "updatedAt": "2026-12-15T23:02:43.972Z",
+    "title": "Dry",
+    "authors": [
+      "Neal Shusterman",
+      "Jarrod Shusterman"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/14991339-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781481481984.jpg",
+    "spineColor": "#8b1207",
+    "source": "openlibrary",
+    "sourceId": "OL18197199W",
+    "isbn": "9781481481984",
+    "year": 2018,
+    "pages": 417
+  },
+  {
+    "id": 34,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:44.972Z",
+    "updatedAt": "2026-12-15T23:02:44.972Z",
+    "title": "Live Like a Jesus Freak",
+    "authors": [
+      "dc Talk"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/654228-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780863475016.jpg",
+    "spineColor": "#8e452f",
+    "source": "openlibrary",
+    "sourceId": "OL8364957W",
+    "isbn": "9780863475016",
+    "year": 2001,
+    "pages": 192
+  },
+  {
+    "id": 35,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:45.972Z",
+    "updatedAt": "2026-12-15T23:02:45.972Z",
+    "title": "The Psychology of Money",
+    "authors": [
+      "Morgan Housel"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/15215448-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781804090114.jpg",
+    "spineColor": "#59371f",
+    "source": "openlibrary",
+    "sourceId": "OL21640039W",
+    "isbn": "9781804090114",
+    "year": 2020,
+    "pages": 272
+  },
+  {
+    "id": 36,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:46.972Z",
+    "updatedAt": "2026-12-15T23:02:46.972Z",
+    "title": "Gleanings",
+    "authors": [
+      "Neal Shusterman"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/12993135-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781534499973.jpg",
+    "spineColor": "#322262",
+    "source": "openlibrary",
+    "sourceId": "OL27296979W",
+    "isbn": "9781534499973",
+    "year": 2022,
+    "pages": 428
+  },
+  {
+    "id": 37,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:47.972Z",
+    "updatedAt": "2026-12-15T23:02:47.972Z",
+    "title": "The Picture of Dorian Gray",
+    "authors": [
+      "Oscar Wilde"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/15769680-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9789354402173.jpg",
+    "spineColor": "#eedea9",
+    "source": "openlibrary",
+    "sourceId": "OL8193416W",
+    "isbn": "9789354402173",
+    "year": 1890,
+    "pages": 246
+  },
+  {
+    "id": 38,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:48.972Z",
+    "updatedAt": "2026-12-15T23:02:48.972Z",
+    "title": "Conversion",
+    "authors": [
+      "Katherine Howe"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/10424546-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780399167775.jpg",
+    "spineColor": "#2b231a",
+    "source": "openlibrary",
+    "sourceId": "OL19668752W",
+    "isbn": "9780399167775",
+    "year": 2014,
+    "pages": 402
+  },
+  {
+    "id": 39,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:49.972Z",
+    "updatedAt": "2026-12-15T23:02:49.972Z",
+    "title": "Immanuel's Veins",
+    "authors": [
+      "Ted Dekker"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/6583223-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781595540096.jpg",
+    "spineColor": "#150f0f",
+    "source": "openlibrary",
+    "sourceId": "OL15370717W",
+    "isbn": "9781595540096",
+    "year": 2010,
+    "pages": 367
+  },
+  {
+    "id": 40,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:50.972Z",
+    "updatedAt": "2026-12-15T23:02:50.972Z",
+    "title": "State of Fear",
+    "authors": [
+      "Michael Crichton"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/13152009-L.jpg",
+    "coverCachedPath": "/books/covers/openlibrary-OL46914W.jpg",
+    "spineColor": "#1b1c1b",
+    "source": "openlibrary",
+    "sourceId": "OL46914W",
+    "isbn": null,
+    "year": 2004,
+    "pages": 678
+  },
+  {
+    "id": 41,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:02:51.972Z",
+    "updatedAt": "2026-12-15T23:02:51.972Z",
+    "title": "Deep Work",
+    "authors": [
+      "Cal Newport"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/14859612-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781455586691.jpg",
+    "spineColor": "#d79d2d",
+    "source": "openlibrary",
+    "sourceId": "OL17713267W",
+    "isbn": "9781455586691",
+    "year": 2016,
+    "pages": 302
   }
 ]
