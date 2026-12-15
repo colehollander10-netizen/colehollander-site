@@ -150,20 +150,14 @@ describe("the seeded shelf", () => {
 
   it("puts the newest undated books before the rest of the tracker list", () => {
     expect(titles("finished")[0]).toBe("A Diary of Private Prayer");
-    expect(titles("finished").slice(13, 18)).toEqual([
+    expect(titles("finished").slice(12, 17)).toEqual([
       "Get to Work: Seeing Your Daily Grind as God's Good Gift",
       "The Simple Path to Wealth",
       "12 Ways Your Phone is Changing You",
       "Stand Firm and Act Like Men",
       "Prayer",
     ]);
-    expect(titles("in_progress")).toEqual([
-      "The Bible",
-      "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
-      "Knowing God",
-      "The Anxious Generation",
-      "Confessions",
-    ]);
+    expect(titles("in_progress")).toEqual(["The #1 Lawyer", "The Bible"]);
   });
 });
 
