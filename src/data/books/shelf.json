@@ -443,12 +443,12 @@
   },
   {
     "id": 22,
-    "status": "in_progress",
+    "status": "want_to_read",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-15T23:10:04.047Z",
     "title": "Confessions",
     "authors": [
       "Augustine of Hippo"
@@ -464,12 +464,12 @@
   },
   {
     "id": 23,
-    "status": "in_progress",
+    "status": "want_to_read",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-15T23:10:04.047Z",
     "title": "The Anxious Generation",
     "authors": [
       "Jonathan Haidt"
@@ -485,12 +485,12 @@
   },
   {
     "id": 24,
-    "status": "in_progress",
+    "status": "want_to_read",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-15T23:10:04.047Z",
     "title": "Knowing God",
     "authors": [
       "J. I. Packer"
@@ -548,12 +548,12 @@
   },
   {
     "id": 27,
-    "status": "in_progress",
+    "status": "want_to_read",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-12-03T19:54:00.000Z",
-    "updatedAt": "2026-12-03T19:54:00.000Z",
+    "updatedAt": "2026-12-15T23:10:04.047Z",
     "title": "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
     "authors": [
       "Ray Ortlund"
@@ -820,12 +820,12 @@
   },
   {
     "id": 40,
-    "status": "finished",
+    "status": "want_to_read",
     "rating": null,
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-12-15T23:02:50.972Z",
-    "updatedAt": "2026-12-15T23:02:50.972Z",
+    "updatedAt": "2026-12-15T23:10:04.047Z",
     "title": "State of Fear",
     "authors": [
       "Michael Crichton"
@@ -859,5 +859,27 @@
     "isbn": "9781455586691",
     "year": 2016,
     "pages": 302
+  },
+  {
+    "id": 42,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-15T23:10:05.714Z",
+    "updatedAt": "2026-12-15T23:10:05.714Z",
+    "title": "The #1 Lawyer",
+    "authors": [
+      "James Patterson",
+      "Nancy Allen"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/14562113-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780316499675.jpg",
+    "spineColor": "#ed5e28",
+    "source": "openlibrary",
+    "sourceId": "OL37505379W",
+    "isbn": "9780316499675",
+    "year": 2024,
+    "pages": null
   }
 ]
