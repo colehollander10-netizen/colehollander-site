@@ -14,11 +14,13 @@ Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from
 
 ## Homepage
 
-A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. If it is snowing, a sparse snowfall plays over the page; if it is raining, a light rain streak field does. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews. The logic lives in `src/lib/weather.ts`.
+A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. Snow falls behind the page all winter (December through February), and whenever it is snowing in Boise; the rest of the year, rain in Boise shows as a light rain streak field. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews. The logic lives in `src/lib/weather.ts`.
 
 Link previews and search: each page's title and description fill its own preview (`src/app/layout.tsx`), the homepage carries schema.org Person data, and `sitemap.ts` and `robots.ts` list the two pages. `not-found.tsx` is the 404 page.
 
-Every page ends with a footer (`src/components/site-footer.tsx`) holding a Light/Dark switch and a Snow button. The theme follows the system setting until a visitor picks one; next-themes then puts `.dark` on `<html>`, which the colors, Tailwind's `dark:` styles, and the snowfall all follow. The Snow button turns the snowfall on (like `?snow=1`, on both pages) and is remembered in this browser (`src/lib/snow-choice.ts`).
+From December 1 through New Year's Day the site is decorated: string lights along the top of every page, a Santa hat on the portrait (`src/components/holiday.tsx`), and a hat and a wrapped gift for Otto. The dates live in `src/lib/season.ts` and are read in the visitor's browser, so the decorations come down on their own.
+
+Every page ends with a footer (`src/components/site-footer.tsx`) holding a Snow button. It turns the snowfall off or on (on every page) until the tab closes, so each winter visit starts with snow (`src/lib/snow-choice.ts`). The site has one light theme, whatever the visitor's system setting.
 
 The Boise State mark in `public/boise-state-mark.png` is the official B from [boisestate.edu](https://www.boisestate.edu/) (`/wp-content/themes/core/img/theme/logos/boisestate-b-logo.svg`). Hovering or tapping the name (a button, with a dotted underline to set it apart from links) bursts the official Bronco head from `public/bronco-head.png`.
 

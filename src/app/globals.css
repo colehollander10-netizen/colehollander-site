@@ -2,9 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* next-themes puts .dark on <html>: from the system setting, or the footer switch. */
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,6 +47,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(0.978 0.022 88);
   --foreground: oklch(0.2 0.012 60);
   --card: oklch(0.985 0.01 84);
@@ -87,47 +85,17 @@
   --shelf-wood: oklch(0.72 0.06 65);
 }
 
-.dark {
-  --background: oklch(0.155 0.008 60);
-  --foreground: oklch(0.93 0.012 80);
-  --card: oklch(0.21 0.009 60);
-  --card-foreground: oklch(0.93 0.012 80);
-  --popover: oklch(0.21 0.009 60);
-  --popover-foreground: oklch(0.93 0.012 80);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.7 0.014 75);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --heat-0: oklch(0.27 0.005 60);
-  --grain-opacity: 0.05;
-  --shelf-wood: oklch(0.44 0.035 60);
-}
-
 /* Otto's hello, from the Order Desk link. */
 @keyframes otto-wave {
   50% {
     rotate: -24deg;
+  }
+}
+
+/* The holiday string lights. */
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
   }
 }
 
@@ -174,7 +142,4 @@
   ::selection {
     @apply bg-foreground text-background;
   }
-}
-.dark body::before {
-  filter: invert(1);
 }

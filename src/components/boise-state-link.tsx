@@ -112,7 +112,7 @@ export function BoiseStateLink({ className }: { className: string }) {
         alt=""
         width={14}
         height={14}
-        className="mr-1 inline-block size-3.5 -translate-y-px rounded dark:brightness-175"
+        className="mr-1 inline-block size-3.5 -translate-y-px rounded"
       />
       Boise State
     </button>

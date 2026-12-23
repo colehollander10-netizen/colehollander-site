@@ -201,7 +201,7 @@ export function Profiles({
             showMonths
             heading={`${total} contributions in the last ${GITHUB_MONTHS} months`}
             label="Most pushes lately:"
-            className="rounded-none bg-transparent dark:bg-transparent"
+            className="rounded-none bg-transparent"
           />
         ) : null}
       </Profile>

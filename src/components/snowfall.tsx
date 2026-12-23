@@ -24,7 +24,7 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
 
     let width = 0;
     let height = 0;
-    const count = intensity === "light" ? 26 : 46;
+    const count = intensity === "light" ? 36 : 64;
 
     type Flake = {
       x: number;
@@ -41,7 +41,7 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
     const spawn = (scatter: boolean): Flake => ({
       x: Math.random() * width,
       y: scatter ? Math.random() * height : -8,
-      r: 0.7 + Math.random() * 1.7,
+      r: 1.2 + Math.random() * 2,
       speed: 7 + Math.random() * 12,
       drift: -10 + Math.random() * 20,
       phase: Math.random() * Math.PI * 2,
@@ -71,8 +71,6 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);
-      // next-themes keeps .dark on <html> in step with the footer switch.
-      const isDark = document.documentElement.classList.contains("dark");
 
       for (const flake of flakes) {
         flake.phase += dt * 0.55;
@@ -84,19 +82,11 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
 
         ctx.beginPath();
         ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-        if (isDark) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity * 0.8})`;
-          ctx.shadowColor = "rgba(190, 210, 240, 0.4)";
-          ctx.shadowBlur = 3;
-        } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.75 + flake.opacity * 0.25})`;
-          ctx.shadowColor = "rgba(110, 130, 160, 0.5)";
-          ctx.shadowBlur = 2.4;
-        }
+        // Blue-gray, because white flakes vanish on the cream page.
+        ctx.fillStyle = `rgba(125, 155, 195, ${flake.opacity})`;
         ctx.fill();
       }
 
-      ctx.shadowBlur = 0;
       frame = requestAnimationFrame(tick);
     };
 
@@ -123,11 +113,12 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
     };
   }, [intensity]);
 
+  // Behind the text and books, so flakes never cover what is being read.
   return (
     <canvas
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-20"
+      className="pointer-events-none fixed inset-0 z-[-1]"
     />
   );
 }
@@ -191,8 +182,6 @@ function RainCanvas({ intensity }: { intensity: RainIntensity }) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);
-      // next-themes keeps .dark on <html> in step with the footer switch.
-      const isDark = document.documentElement.classList.contains("dark");
       ctx.lineCap = "round";
 
       for (const drop of drops) {
@@ -206,11 +195,7 @@ function RainCanvas({ intensity }: { intensity: RainIntensity }) {
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x + drop.slant * drop.len, drop.y + drop.len);
         ctx.lineWidth = drop.width;
-        if (isDark) {
-          ctx.strokeStyle = `rgba(186, 205, 222, ${drop.opacity * 0.85})`;
-        } else {
-          ctx.strokeStyle = `rgba(90, 115, 140, ${drop.opacity})`;
-        }
+        ctx.strokeStyle = `rgba(90, 115, 140, ${drop.opacity})`;
         ctx.stroke();
       }
 
@@ -257,7 +242,7 @@ function SnowfallInner({
 }: SnowfallProps) {
   const params = useSearchParams();
   const chosenSnow = useSnowChoice();
-  const forcedSnow = chosenSnow || params.get("snow") === "1";
+  const forcedSnow = chosenSnow === "on" || params.get("snow") === "1";
   const forcedRain = params.get("rain") === "1";
   const [reduced, setReduced] = useState(false);
 
@@ -270,8 +255,9 @@ function SnowfallInner({
   }, []);
 
   if (reduced) return null;
-  // The footer's Snow button or ?snow=1 wins over rain and ?rain=1.
-  if (forcedSnow || (!forcedRain && snowing)) {
+  // Winter, the footer's Snow button, or ?snow=1 wins over rain and ?rain=1.
+  // Switching the button off also stops snow from the live weather.
+  if (forcedSnow || (!forcedRain && snowing && chosenSnow !== "off")) {
     return <SnowCanvas intensity={snowIntensity ?? "steady"} />;
   }
   if (forcedRain || raining) {

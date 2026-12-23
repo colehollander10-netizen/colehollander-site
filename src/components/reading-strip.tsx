@@ -26,7 +26,7 @@ export function ReadingStrip({ books }: { books: ReturnType<typeof readingStrip>
         {books.map((book, i) => (
           <ViewTransition key={book.id} name={`book-${book.id}`} share="book" default="none">
           <span
-            className="block rounded-t-[1.5px] ring-1 ring-foreground/15 ring-inset dark:ring-white/25 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover/strip:-translate-y-1"
+            className="block rounded-t-[1.5px] ring-1 ring-foreground/15 ring-inset motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover/strip:-translate-y-1"
             style={{
               width: Math.round(book.width / 3),
               height: HEIGHT,

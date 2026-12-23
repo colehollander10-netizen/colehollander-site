@@ -2,38 +2,41 @@
 
 import { useSyncExternalStore } from "react";
 
-// The footer's Snow button, remembered in this browser. The footer and the
-// snowfall both read it; a change in another tab arrives as a storage event.
+import { isSnowSeason } from "@/lib/season";
+
+// Whether snow is on. It falls by default all winter; the footer's Snow button
+// overrides that until the tab closes, so the next visit starts fresh.
 const KEY = "snow";
 const CHANGE = "snow-choice";
 
-function read() {
+export type SnowChoice = "on" | "off" | null;
+
+function read(): SnowChoice {
+  const byDefault = isSnowSeason(new Date()) ? "on" : null;
   try {
-    return localStorage.getItem(KEY) === "on";
+    const stored = sessionStorage.getItem(KEY);
+    return stored === "on" || stored === "off" ? stored : byDefault;
   } catch {
-    return false;
+    return byDefault;
   }
 }
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGE, onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    window.removeEventListener(CHANGE, onChange);
-    window.removeEventListener("storage", onChange);
-  };
+  return () => window.removeEventListener(CHANGE, onChange);
 }
 
-// Off on the server and during hydration, then the stored choice.
+// Null on the server and during hydration. Null in the browser means no one
+// chose and it is not winter, so the live Boise weather decides.
 export function useSnowChoice() {
-  return useSyncExternalStore(subscribe, read, () => false);
+  return useSyncExternalStore(subscribe, read, () => null);
 }
 
 export function setSnowChoice(on: boolean) {
   try {
-    localStorage.setItem(KEY, on ? "on" : "off");
+    sessionStorage.setItem(KEY, on ? "on" : "off");
   } catch {
-    // Private mode or blocked storage: nothing is remembered.
+    // Blocked storage: the button cannot override the default.
   }
   window.dispatchEvent(new Event(CHANGE));
 }

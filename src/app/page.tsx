@@ -1,4 +1,5 @@
 import { BoiseStateLink } from "@/components/boise-state-link";
+import { SantaHat } from "@/components/holiday";
 import { OrderDeskLink } from "@/components/order-desk-link";
 import { Portrait } from "@/components/portrait";
 import { Profiles } from "@/components/profiles";
@@ -42,13 +43,6 @@ export default async function Home() {
     loadBooks(),
     getBoiseWeather(),
   ]);
-  // Month and year in Boise. The page revalidates about every 10 minutes so
-  // the weather line stays current.
-  const updated = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "America/Boise",
-  });
 
   return (
     <main className="mx-auto w-full max-w-[34rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:pt-32">
@@ -59,24 +53,16 @@ export default async function Home() {
         rainIntensity={weather?.rainIntensity ?? null}
       />
       <header className={reveal}>
-        <div className="mb-8">
+        <div className="relative mb-8 w-fit">
           <Portrait />
+          <SantaHat className="absolute -top-[26px] left-[6px] w-[84px] -rotate-3" />
         </div>
         <h1 className="-ml-[0.04em] text-[clamp(2.5rem,11vw,3.75rem)] leading-[0.95] font-light tracking-[-0.045em]">
           Cole Hollander
         </h1>
-        <p className="mt-4 text-muted-foreground">
-          Updated {updated}
-          {weather ? (
-            <>
-              {/* Phones are too narrow for one line, so the weather gets its own. */}
-              <span aria-hidden className="mx-2 text-foreground/25 max-sm:hidden">
-                ·
-              </span>
-              <span className="max-sm:block">{weather.line}</span>
-            </>
-          ) : null}
-        </p>
+        {weather ? (
+          <p className="mt-4 text-muted-foreground">{weather.line}</p>
+        ) : null}
       </header>
 
       <section

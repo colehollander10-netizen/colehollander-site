@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "next-themes";
+import { StringLights } from "@/components/holiday";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,13 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      // next-themes sets the theme class on <html> before React hydrates.
-      suppressHydrationWarning
     >
       <body>
-        <ThemeProvider attribute="class" disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+        <StringLights />
+        {children}
         <Analytics />
       </body>
     </html>
