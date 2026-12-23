@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { SiteFooter } from "@/components/site-footer";
 import { Snowfall } from "@/components/snowfall";
 import { reveal, textLink } from "@/lib/styles";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="mx-auto w-full max-w-[34rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:pt-32">
-      {/* No live weather here; only the footer's Snow button or ?snow=1. */}
+      {/* No live weather here; only winter snow or ?snow=1. */}
       <Snowfall snowing={false} raining={false} snowIntensity={null} rainIntensity={null} />
       <header className={reveal}>
         <Link href="/" className={`${textLink} text-muted-foreground`}>
@@ -29,7 +28,6 @@ export default function NotFound() {
           There’s no page at this address.
         </p>
       </header>
-      <SiteFooter />
     </main>
   );
 }

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
-import { useSnowChoice } from "@/lib/snow-choice";
+import { useSnowSeason } from "@/lib/season";
 import type { RainIntensity, SnowIntensity } from "@/lib/weather";
 
 type SnowfallProps = {
@@ -241,8 +241,8 @@ function SnowfallInner({
   rainIntensity,
 }: SnowfallProps) {
   const params = useSearchParams();
-  const chosenSnow = useSnowChoice();
-  const forcedSnow = chosenSnow === "on" || params.get("snow") === "1";
+  const winter = useSnowSeason();
+  const forcedSnow = winter || params.get("snow") === "1";
   const forcedRain = params.get("rain") === "1";
   const [reduced, setReduced] = useState(false);
 
@@ -255,9 +255,8 @@ function SnowfallInner({
   }, []);
 
   if (reduced) return null;
-  // Winter, the footer's Snow button, or ?snow=1 wins over rain and ?rain=1.
-  // Switching the button off also stops snow from the live weather.
-  if (forcedSnow || (!forcedRain && snowing && chosenSnow !== "off")) {
+  // Winter or ?snow=1 wins over rain and ?rain=1.
+  if (forcedSnow || (!forcedRain && snowing)) {
     return <SnowCanvas intensity={snowIntensity ?? "steady"} />;
   }
   if (forcedRain || raining) {
