@@ -1,4 +1,5 @@
 const USER = "colehollander10-netizen";
+export const GITHUB_URL = `https://github.com/${USER}`;
 
 export type GitHubProfile = {
   login: string;

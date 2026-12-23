@@ -11,7 +11,7 @@ import { loadBooks } from "@/lib/books/store";
 import { reveal, textLink } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title: "Books · Cole Hollander",
+  title: "Books",
   description: "What Cole Hollander is reading and has finished.",
 };
 
@@ -24,7 +24,7 @@ export default async function BooksPage() {
   const shelves = arrangeShelves(books);
 
   return (
-    <main className="mx-auto w-full max-w-[40rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:text-sm sm:pt-32">
+    <main className="mx-auto w-full max-w-[40rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:pt-32">
       {/* No live weather here; only the footer's Snow button or ?snow=1. */}
       <Snowfall snowing={false} raining={false} snowIntensity={null} rainIntensity={null} />
       <header className={reveal}>

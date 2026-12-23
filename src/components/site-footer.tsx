@@ -6,8 +6,9 @@ import { useTheme } from "next-themes";
 
 import { setSnowChoice, useSnowChoice } from "@/lib/snow-choice";
 
+// The buttons are 20px tall; the ::after pads the tap area to 40.
 const button =
-  "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-pressed:text-foreground";
+  "relative inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground aria-pressed:text-foreground after:absolute after:-inset-2.5";
 
 // The theme exists only in the browser, so the buttons appear once the page
 // has hydrated; the footer keeps its height so nothing shifts.

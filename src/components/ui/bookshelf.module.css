@@ -1,6 +1,5 @@
 .shelf {
   --book-scale: 1;
-  margin: 0 auto;
   padding: 8px 0 24px;
 }
 
@@ -12,6 +11,8 @@
      length of the animation. The shelf still scrolls by wheel, trackpad, touch,
      and keyboard focus. */
   scrollbar-width: none;
+  /* The page gutter on each side: books fade out there instead of being cut. */
+  mask-image: linear-gradient(to right, transparent, #000 24px calc(100% - 24px), transparent);
 }
 
 .rail::-webkit-scrollbar {
@@ -23,9 +24,7 @@
   align-items: flex-end;
   gap: 3px;
   width: max-content;
-  min-height: calc(320px * var(--book-scale));
-  margin: 0 auto;
-  padding: 24px 32px 0;
+  padding: 24px 24px 0;
 }
 
 .book {
@@ -160,16 +159,9 @@
 @media (width < 480px) {
   .shelf {
     --book-scale: 0.78;
-    padding-top: 28px;
   }
 
   .books {
     gap: 2px;
-    padding-inline: 24px;
-  }
-
-  .baseline {
-    margin-inline: 0;
-    border-radius: var(--radius, 0.45rem);
   }
 }

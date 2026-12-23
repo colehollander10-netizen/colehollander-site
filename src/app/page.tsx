@@ -10,13 +10,30 @@ import { ReadingStrip } from "@/components/reading-strip";
 
 import { readingStrip } from "@/lib/books/records";
 import { loadBooks } from "@/lib/books/store";
-import { getContributions, getGitHubProfile } from "@/lib/github";
+import { getContributions, getGitHubProfile, GITHUB_URL } from "@/lib/github";
+import { LINKEDIN_URL, X_URL } from "@/lib/profile-urls";
 import { reveal, textLink } from "@/lib/styles";
 import { getBoiseWeather } from "@/lib/weather";
 
 // Keep in sync with WEATHER_REVALIDATE_SECONDS in src/lib/weather.ts.
 // Next requires this to be a literal so the segment config can be analyzed.
 export const revalidate = 600;
+
+// Tells search engines whose site this is and which profiles are the same Cole.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Cole Hollander",
+  url: "https://colehollander.com",
+  image: "https://colehollander.com/cole.jpg",
+  jobTitle: "AI Operations Specialist",
+  worksFor: {
+    "@type": "Organization",
+    name: "Order Desk",
+    url: "https://www.orderdesk.com",
+  },
+  sameAs: [X_URL, LINKEDIN_URL, GITHUB_URL],
+};
 
 export default async function Home() {
   const [github, contributions, books, weather] = await Promise.all([
@@ -34,7 +51,7 @@ export default async function Home() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-[34rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:text-sm sm:pt-32">
+    <main className="mx-auto w-full max-w-[34rem] px-6 pt-20 pb-24 text-[15px] leading-relaxed sm:pt-32">
       <Snowfall
         snowing={Boolean(weather?.snowing)}
         raining={Boolean(weather?.raining)}
@@ -52,10 +69,11 @@ export default async function Home() {
           Updated {updated}
           {weather ? (
             <>
-              <span aria-hidden className="mx-2 text-foreground/25">
+              {/* Phones are too narrow for one line, so the weather gets its own. */}
+              <span aria-hidden className="mx-2 text-foreground/25 max-sm:hidden">
                 ·
               </span>
-              {weather.line}
+              <span className="max-sm:block">{weather.line}</span>
             </>
           ) : null}
         </p>
@@ -97,6 +115,10 @@ export default async function Home() {
         </p>
       </section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
       <SiteFooter />
       <ShipEgg />
       <Toaster position="bottom-center" />

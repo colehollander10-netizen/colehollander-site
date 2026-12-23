@@ -862,12 +862,12 @@
   },
   {
     "id": 42,
-    "status": "in_progress",
+    "status": "finished",
     "rating": null,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-12-23",
     "createdAt": "2026-12-15T23:10:05.714Z",
-    "updatedAt": "2026-12-15T23:10:05.714Z",
+    "updatedAt": "2026-12-23T21:29:04.321Z",
     "title": "The #1 Lawyer",
     "authors": [
       "James Patterson",
@@ -881,5 +881,47 @@
     "isbn": "9780316499675",
     "year": 2024,
     "pages": null
+  },
+  {
+    "id": 43,
+    "status": "finished",
+    "rating": null,
+    "startDate": null,
+    "finishDate": "2026-12-23",
+    "createdAt": "2026-12-23T21:29:04.321Z",
+    "updatedAt": "2026-12-23T21:29:04.321Z",
+    "title": "Theo of Golden",
+    "authors": [
+      "Allen Levi"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/15205233-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781668236512.jpg",
+    "spineColor": "#f9f1e7",
+    "source": "openlibrary",
+    "sourceId": "OL36475397W",
+    "isbn": "9781668236512",
+    "year": 2023,
+    "pages": 400
+  },
+  {
+    "id": 44,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": "2026-12-23",
+    "finishDate": null,
+    "createdAt": "2026-12-23T21:29:04.321Z",
+    "updatedAt": "2026-12-23T21:29:04.321Z",
+    "title": "Red Rising",
+    "authors": [
+      "Pierce Brown"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780345539786-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780345539786.jpg",
+    "spineColor": "#cf2a2c",
+    "source": "openlibrary",
+    "sourceId": "OL17076473W",
+    "isbn": "9780345539786",
+    "year": 2014,
+    "pages": 442
   }
 ]

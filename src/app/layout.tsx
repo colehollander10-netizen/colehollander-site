@@ -14,15 +14,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Each page's own title and description also fill its link preview, and "./"
+// resolves to the page's own address.
 export const metadata: Metadata = {
   metadataBase: new URL("https://colehollander.com"),
-  title: "Cole Hollander",
+  title: { default: "Cole Hollander", template: "%s · Cole Hollander" },
   description: "AI Operations Specialist at Order Desk. I build the knowledge base, internal AI tools, and the systems behind how the team works.",
-  openGraph: {
-    title: "Cole Hollander",
-    description: "AI Operations Specialist at Order Desk. I build the knowledge base, internal AI tools, and the systems behind how the team works.",
-    url: "https://colehollander.com",
-  },
+  alternates: { canonical: "./" },
+  openGraph: { url: "./", siteName: "Cole Hollander" },
   // The image itself comes from opengraph-image.tsx; X needs the large card.
   twitter: { card: "summary_large_image" },
   verification: {

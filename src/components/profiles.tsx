@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/hover-card";
 import { GitHubActivity } from "@/components/ui/github-activity";
 import type { Contributions, GitHubProfile } from "@/lib/github";
+import { LINKEDIN_URL, X_URL } from "@/lib/profile-urls";
 
 const GITHUB_GREENS: [string, string, string, string, string] = [
   "var(--heat-0)",
@@ -116,9 +117,6 @@ function Visit({ href, children }: { href: string; children: ReactNode }) {
     </a>
   );
 }
-
-const X_URL = "https://x.com/colehollander10";
-const LINKEDIN_URL = "https://www.linkedin.com/in/cole-hollander-gt5";
 
 export function Profiles({
   github,

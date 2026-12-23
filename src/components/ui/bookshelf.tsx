@@ -1,7 +1,7 @@
 "use client";
 
 import { LazyMotion, m, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, ViewTransition, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { reveal, revealDelay } from "@/lib/motion";
 import styles from "./bookshelf.module.css";
@@ -237,8 +237,9 @@ export function Bookshelf({
             } as CSSProperties;
 
             return (
+              // Pairs with the same book's spine in the homepage's reading strip.
+              <ViewTransition key={book.id} name={`book-${book.id}`} share="book" default="none">
               <m.div
-                key={book.id}
                 className={styles.reveal}
                 {...(revealOnScroll && !reduceMotion
                   ? reveal({
@@ -327,6 +328,7 @@ export function Bookshelf({
                   </m.span>
                 </m.button>
               </m.div>
+              </ViewTransition>
             );
           })}
         </div>

@@ -17,7 +17,7 @@ export function Library({ shelves, covers }: { shelves: Shelf[]; covers: Record<
           style={{ animationDelay: `${150 * (i + 1)}ms` }}
         >
           <h2 id={`shelf-${shelf.status}`} className="text-muted-foreground">
-            {shelf.title} <span className="ml-0.5 tabular-nums text-foreground/30">{shelf.books.length}</span>
+            {shelf.title} <span className="ml-0.5 tabular-nums text-muted-foreground">{shelf.books.length}</span>
           </h2>
           <Bookshelf
             books={shelf.books.map((book) => toShelfBook(book, covers[book.id] ?? DEFAULT_COVER))}
@@ -28,7 +28,7 @@ export function Library({ shelves, covers }: { shelves: Shelf[]; covers: Record<
         </section>
       ))}
 
-      <p className={`${reveal} mt-10 text-[13px] text-muted-foreground`} style={{ animationDelay: "600ms" }}>
+      <p className={`${reveal} mt-10 text-[13px] text-pretty text-muted-foreground`} style={{ animationDelay: "600ms" }}>
         Pick a spine to see its cover. Scroll a shelf sideways for more.
       </p>
     </div>
