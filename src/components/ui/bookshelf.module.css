@@ -121,7 +121,7 @@
   margin: 0 24px;
   height: 8px;
   border-radius: var(--radius-lg, 0.5rem);
-  background: var(--border, #d4d4d4);
+  background: var(--shelf-wood);
 }
 
 .fallback {

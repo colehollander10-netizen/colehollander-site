@@ -84,8 +84,8 @@ function burstFrom(origin: DOMRect) {
 }
 
 export function BoiseStateLink({ className }: { className: string }) {
-  const rootRef = useRef<HTMLSpanElement>(null);
-  const lastBurst = useRef(0);
+  const rootRef = useRef<HTMLButtonElement>(null);
+  const lastBurst = useRef(-Infinity);
 
   const celebrate = () => {
     if (prefersReducedMotion()) return;
@@ -98,23 +98,23 @@ export function BoiseStateLink({ className }: { className: string }) {
   };
 
   return (
-    <span
+    <button
       ref={rootRef}
-      tabIndex={0}
-      aria-label="Boise State"
+      type="button"
       data-bronco-link=""
-      className={`${className} relative cursor-default`}
+      className={`${className} relative cursor-default decoration-dotted decoration-foreground/40`}
       onMouseEnter={celebrate}
       onFocus={celebrate}
+      onClick={celebrate}
     >
       <Image
         src="/boise-state-mark.png"
         alt=""
         width={14}
         height={14}
-        className="mr-1 inline-block size-3.5 -translate-y-px rounded"
+        className="mr-1 inline-block size-3.5 -translate-y-px rounded dark:brightness-175"
       />
       Boise State
-    </span>
+    </button>
   );
 }

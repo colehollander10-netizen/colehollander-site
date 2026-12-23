@@ -93,8 +93,6 @@ export default async function Home() {
           <a
             href="https://help.orderdesk.com"
             className={textLink}
-            target="_blank"
-            rel="noopener noreferrer"
           >
             knowledge base
           </a>

@@ -88,18 +88,18 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: oklch(0.155 0.008 60);
+  --foreground: oklch(0.93 0.012 80);
+  --card: oklch(0.21 0.009 60);
+  --card-foreground: oklch(0.93 0.012 80);
+  --popover: oklch(0.21 0.009 60);
+  --popover-foreground: oklch(0.93 0.012 80);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted-foreground: oklch(0.7 0.014 75);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -121,7 +121,7 @@
   --sidebar-ring: oklch(0.556 0 0);
   --heat-0: oklch(0.27 0.005 60);
   --grain-opacity: 0.05;
-  --shelf-wood: oklch(0.36 0.03 60);
+  --shelf-wood: oklch(0.44 0.035 60);
 }
 
 /* Otto's hello, from the Order Desk link. */
