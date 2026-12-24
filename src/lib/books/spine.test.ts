@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CLOTH, lastNames, spineColor, spineInk, spineWidth } from "./spine";
+import { CLOTH, lastNames, spineColor, spineHeight, spineInk, spineWidth } from "./spine";
 
 // WCAG contrast ratio between two #rrggbb colors.
 function contrast(a: string, b: string): number {
@@ -16,12 +16,23 @@ function contrast(a: string, b: string): number {
 }
 
 describe("spineWidth", () => {
-  it("grows with page count, within 22 to 44px", () => {
-    expect(spineWidth(90)).toBe(24);
-    expect(spineWidth(256)).toBe(34);
-    expect(spineWidth(40)).toBe(22);
+  it("grows with page count, within 30 to 44px", () => {
+    expect(spineWidth(128)).toBe(34);
+    expect(spineWidth(256)).toBe(41);
+    expect(spineWidth(40)).toBe(30);
     expect(spineWidth(2000)).toBe(44);
-    expect(spineWidth(null)).toBe(30);
+    expect(spineWidth(null)).toBe(34);
+  });
+});
+
+describe("spineHeight", () => {
+  it("is 230 to 270px and the same every time", () => {
+    for (const title of ["Prayer", "Knowing God", "Desiring God", "Confessions", "Loveology"]) {
+      const h = spineHeight(title);
+      expect(h).toBeGreaterThanOrEqual(230);
+      expect(h).toBeLessThanOrEqual(270);
+      expect(spineHeight(title)).toBe(h);
+    }
   });
 });
 
