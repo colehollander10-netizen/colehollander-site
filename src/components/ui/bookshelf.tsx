@@ -15,7 +15,7 @@ const domMaxWaiters = new Set<(bundle: DomMaxBundle) => void>();
 
 function triggerDomMaxLoad() {
   if (!domMaxPromise) {
-    domMaxPromise = import("motion/react").then((mod) => mod.domMax);
+    domMaxPromise = import("./bookshelf-motion").then((mod) => mod.domMax);
   }
   if (domMaxWaiters.size > 0) {
     domMaxPromise.then((bundle) => {
