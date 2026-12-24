@@ -1,6 +1,11 @@
+"use client";
+
+import { useHolidays } from "@/lib/season";
+
 // Otto, the Order Desk robot, redrawn small from orderdesk.com's artwork.
 // The body is a stub that ends at the bottom edge: he is only ever seen
-// peeking over the Order Desk link or holding a package in front of him.
+// peeking over the Order Desk link or holding a package in front of him. For
+// the holidays he wears a Santa hat and the package is a wrapped gift.
 export function Otto({
   armClassName,
   carrying = false,
@@ -10,6 +15,8 @@ export function Otto({
   carrying?: boolean;
   height?: number;
 }) {
+  const holidays = useHolidays();
+
   return (
     <svg
       viewBox="0 0 34 40"
@@ -26,6 +33,13 @@ export function Otto({
       />
       <circle cx={15} cy={2.8} r={1.7} fill="#fccf5e" />
       <rect x={7} y={10} width={16} height={13} rx={2.2} fill="#008db7" />
+      {holidays && (
+        <g>
+          <path d="M7 10C8 4 12 1 17 1.4c5 .4 8 3 9 7.6-2-1.6-3.5-1.8-5-1.4L22 10z" fill="#cf2a2c" />
+          <circle cx={26} cy={9.6} r={2} fill="#fff" />
+          <rect x={5.6} y={8.6} width={18.8} height={3.6} rx={1.8} fill="#fff" />
+        </g>
+      )}
       <ellipse cx={12} cy={15.6} rx={1.5} ry={2} fill="#fccf5e" />
       <ellipse cx={18} cy={15.6} rx={1.5} ry={2} fill="#fccf5e" />
       <path
@@ -40,8 +54,8 @@ export function Otto({
       <rect x={8.5} y={27} width={13} height={6} rx={0.6} fill="#fff" />
       {carrying && (
         <g>
-          <rect x={3} y={30} width={18} height={10} rx={1} fill="#c8904a" />
-          <rect x={10.5} y={30} width={3} height={10} fill="#e9c58c" />
+          <rect x={3} y={30} width={18} height={10} rx={1} fill={holidays ? "#cf2a2c" : "#c8904a"} />
+          <rect x={10.5} y={30} width={3} height={10} fill={holidays ? "#fbf3e0" : "#e9c58c"} />
         </g>
       )}
       {/* The waving arm pivots on the shoulder. */}
