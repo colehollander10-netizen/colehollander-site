@@ -1,6 +1,7 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { StringLights } from "@/components/holiday";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -8,38 +9,26 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Each page's own title and description also fill its link preview, and "./"
+// resolves to the page's own address.
 export const metadata: Metadata = {
   metadataBase: new URL("https://colehollander.com"),
-  title: "Cole Hollander",
-  description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
-  openGraph: {
-    title: "Cole Hollander",
-    description: "Cole Hollander is an AI Operations Specialist at Order Desk who builds practical AI tools.",
-    url: "https://colehollander.com",
-  },
+  title: { default: "Cole Hollander", template: "%s · Cole Hollander" },
+  description: "AI Operations Specialist at Order Desk. I build the knowledge base, internal AI tools, and the systems behind how the team works.",
+  alternates: { canonical: "./" },
+  openGraph: { url: "./", siteName: "Cole Hollander" },
   // The image itself comes from opengraph-image.tsx; X needs the large card.
   twitter: { card: "summary_large_image" },
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f3ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  verification: {
+    google: "wpr6R1JxWMZTzcgRE0suPdIOPmUHk-ZggK4tpCt_BiM",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-    >
+    <html lang="en" className={`${geistSans.variable} antialiased`}>
       <body>
+        <StringLights />
         {children}
         <Analytics />
       </body>
