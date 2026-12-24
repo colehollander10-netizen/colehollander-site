@@ -25,7 +25,7 @@ const book = (over: Partial<Book> = {}): Book => ({
   ...over,
 });
 
-const drawnSvg = (src: string) => decodeURIComponent(src.replace("data:image/svg+xml,", ""));
+const dataUri = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 
 describe("toShelfBook", () => {
   it("uses the cached cover at its size and a spine drawn from the book", () => {
@@ -36,8 +36,8 @@ describe("toShelfBook", () => {
     expect(shelved.spine.width).toBe(43);
     expect(shelved.spine.height).toBeGreaterThanOrEqual(230);
     expect(shelved.spine.height).toBeLessThanOrEqual(270);
-    expect(drawnSvg(shelved.spine.src)).toBe(
-      spineSvg({ title: book().title, author: "Comer", color: "#3a6ea5" }, 43, shelved.spine.height),
+    expect(shelved.spine.src).toBe(
+      dataUri(spineSvg({ title: book().title, author: "Comer", color: "#3a6ea5" }, 43, shelved.spine.height)),
     );
   });
 
@@ -45,7 +45,7 @@ describe("toShelfBook", () => {
     expect(toShelfBook(book({ coverCachedPath: null })).cover.src).toBe("https://example.com/c.jpg");
     const drawn = toShelfBook(book({ coverCachedPath: null, coverUrl: null }));
     expect(drawn.cover).toMatchObject({ width: 400, height: 600 });
-    expect(drawnSvg(drawn.cover.src)).toBe(coverSvg({ title: book().title, author: "Comer", color: "#3a6ea5" }));
+    expect(drawn.cover.src).toBe(dataUri(coverSvg({ title: book().title, author: "Comer", color: "#3a6ea5" })));
   });
 });
 

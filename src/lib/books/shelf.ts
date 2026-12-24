@@ -8,7 +8,7 @@ export type CoverSize = { width: number; height: number };
 // Cached covers are 400px wide; a size we can't read is assumed to be a 2:3 jacket.
 export const DEFAULT_COVER: CoverSize = { width: 400, height: 600 };
 
-// The art goes into the page itself, so a shelf needs no request per book.
+// Drawn art goes into the page itself, so it needs no requests of its own.
 const dataUri = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg.toWellFormed())}`;
 
 // A book as the Bookshelf component takes it: its cover (the catalog's, or one
