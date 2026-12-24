@@ -1,11 +1,12 @@
 const USER = "colehollander10-netizen";
+export const GITHUB_URL = `https://github.com/${USER}`;
 
 export type GitHubProfile = {
   login: string;
   location: string;
 };
 
-// Snapshot from 2026-09-22 (after the profile cleanup), used when the build cannot reach the GitHub API.
+// Snapshot verified 2026-12-03 against the public API; used when the build cannot reach GitHub.
 const SNAPSHOT: GitHubProfile = {
   login: USER,
   location: "Boise, ID",
