@@ -4,9 +4,7 @@ import { spineInk } from "./spine";
 // The artwork the Bookshelf component needs for every book. Spines are always
 // drawn here, from the color sampled from the cover, the title, and the
 // author, so a book added through the intake has one with no extra step. A
-// cover is drawn here only for a book whose catalog has none. Both are SVG,
-// served by /api/book-art/[kind] and cached for good, since the same inputs
-// always draw the same image.
+// cover is drawn here only for a book whose catalog has none. Both are SVG.
 
 const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const SERIF = "Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', Times, serif";
