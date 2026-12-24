@@ -53,7 +53,7 @@ export function Portrait() {
     >
       <span
         aria-hidden
-        className="absolute inset-0 bg-foreground [mask-image:url(/cole-dither-dark.png)] [mask-size:100%_100%] dark:[mask-image:url(/cole-dither-light.png)]"
+        className="absolute inset-0 bg-foreground [mask-image:url(/cole-dither-dark.png)] [mask-size:100%_100%]"
       />
       <motion.img
         src="/cole.jpg"
