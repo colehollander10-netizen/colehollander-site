@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { BoiseStateLink } from "@/components/boise-state-link";
 import { SantaHat } from "@/components/holiday";
 import { OrderDeskLink } from "@/components/order-desk-link";
@@ -18,6 +20,13 @@ import { getBoiseWeather } from "@/lib/weather";
 // Keep in sync with WEATHER_REVALIDATE_SECONDS in src/lib/weather.ts.
 // Next requires this to be a literal so the segment config can be analyzed.
 export const revalidate = 600;
+
+// The layout's "./" turns into "/index" here when Vercel refreshes the page, so
+// the homepage gives its address in full.
+export const metadata: Metadata = {
+  alternates: { canonical: "https://colehollander.com" },
+  openGraph: { url: "https://colehollander.com", siteName: "Cole Hollander" },
+};
 
 // Tells search engines whose site this is and which profiles are the same Cole.
 const person = {
