@@ -91,9 +91,11 @@ function SnowCanvas({ intensity }: { intensity: SnowIntensity }) {
     };
 
     const onVisibility = () => {
+      // A tab opened in the background still has its first frame waiting, so
+      // cancel on the way back too, or two loops would run.
+      cancelAnimationFrame(frame);
       if (document.hidden) {
         running = false;
-        cancelAnimationFrame(frame);
         return;
       }
       running = true;
@@ -203,9 +205,11 @@ function RainCanvas({ intensity }: { intensity: RainIntensity }) {
     };
 
     const onVisibility = () => {
+      // A tab opened in the background still has its first frame waiting, so
+      // cancel on the way back too, or two loops would run.
+      cancelAnimationFrame(frame);
       if (document.hidden) {
         running = false;
-        cancelAnimationFrame(frame);
         return;
       }
       running = true;

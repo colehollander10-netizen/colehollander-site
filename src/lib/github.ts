@@ -6,15 +6,14 @@ export type GitHubProfile = {
   location: string;
 };
 
-// Snapshot verified 2026-12-03 against the public API; used when the build cannot reach GitHub.
+// Snapshot verified 2026-12-03 against the public API; used when GitHub cannot be reached.
 const SNAPSHOT: GitHubProfile = {
   login: USER,
   location: "Boise, ID",
 };
 
-// Runs at build time; the prerendered homepage bakes the result in. Fetches
-// here are uncached, so each deploy sees current GitHub data and the page
-// never regenerates at request time.
+// Runs when the homepage is prerendered: at build time, then again each time the
+// page refreshes (at most every 10 minutes, set by `revalidate` in page.tsx).
 export async function getGitHubProfile(): Promise<GitHubProfile> {
   try {
     const user = await fetch(`https://api.github.com/users/${USER}`, {
@@ -39,7 +38,7 @@ export type ContributionDay = {
 export type RepoPushes = { name: string; count: number; href: string };
 export type Contributions = { days: ContributionDay[]; repos: RepoPushes[] };
 
-// The public contributions calendar needs no token; parse it at build time.
+// The public contributions calendar needs no token; parse its HTML.
 async function getCalendar(): Promise<ContributionDay[]> {
   const res = await fetch(`https://github.com/users/${USER}/contributions`);
   if (!res.ok) return [];
