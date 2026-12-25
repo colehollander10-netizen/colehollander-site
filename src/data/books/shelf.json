@@ -905,12 +905,12 @@
   },
   {
     "id": 44,
-    "status": "in_progress",
+    "status": "finished",
     "rating": null,
     "startDate": "2026-12-23",
-    "finishDate": null,
+    "finishDate": "2026-12-24",
     "createdAt": "2026-12-23T21:29:04.321Z",
-    "updatedAt": "2026-12-23T21:29:04.321Z",
+    "updatedAt": "2026-12-25T07:02:09.822Z",
     "title": "Red Rising",
     "authors": [
       "Pierce Brown"
@@ -923,5 +923,47 @@
     "isbn": "9780345539786",
     "year": 2014,
     "pages": 442
+  },
+  {
+    "id": 45,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": "2026-12-24",
+    "finishDate": null,
+    "createdAt": "2026-12-25T07:02:09.822Z",
+    "updatedAt": "2026-12-25T07:02:09.822Z",
+    "title": "The Knowledge of the Holy",
+    "authors": [
+      "A. W. Tozer"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780060684129-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780060684129.jpg",
+    "spineColor": "#0951b0",
+    "source": "openlibrary",
+    "sourceId": "OL544651W",
+    "isbn": "9780060684129",
+    "year": 1961,
+    "pages": 154
+  },
+  {
+    "id": 46,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": "2026-12-24",
+    "finishDate": null,
+    "createdAt": "2026-12-25T07:02:09.822Z",
+    "updatedAt": "2026-12-25T07:02:09.822Z",
+    "title": "Golden Son",
+    "authors": [
+      "Pierce Brown"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780345539816-L.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780345539816.jpg",
+    "spineColor": "#130d09",
+    "source": "openlibrary",
+    "sourceId": "OL19340986W",
+    "isbn": "9780345539816",
+    "year": 2015,
+    "pages": 464
   }
 ]
