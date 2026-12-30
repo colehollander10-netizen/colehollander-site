@@ -1036,19 +1036,19 @@
     "startDate": null,
     "finishDate": null,
     "createdAt": "2026-12-24T04:54:16Z",
-    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "updatedAt": "2026-12-30T20:12:15.040Z",
     "title": "Earth Abides",
     "authors": [
       "George R. Stewart"
     ],
-    "coverUrl": "https://i.harperapps.com/hcanz/covers/9780547593708/y648.jpg",
-    "coverCachedPath": "/books/covers/isbn-9780547593708.jpg",
-    "spineColor": "#ec2027",
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9780345487131",
+    "coverCachedPath": "/books/covers/isbn-9780345487131.jpg",
+    "spineColor": "#090b09",
     "source": "openlibrary",
     "sourceId": "OL2321336W",
-    "isbn": "9780547593708",
+    "isbn": "9780345487131",
     "year": 1949,
-    "pages": 448
+    "pages": 368
   },
   {
     "id": 51,
