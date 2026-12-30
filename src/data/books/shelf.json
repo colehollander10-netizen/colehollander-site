@@ -214,9 +214,9 @@
     "status": "finished",
     "rating": 3,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-05-28",
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Heaven's Wager",
     "authors": [
       "Ted Dekker"
@@ -235,9 +235,9 @@
     "status": "finished",
     "rating": 4,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-01-14",
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Bible Translations for Everyone",
     "authors": [
       "Tim Wildsmith"
@@ -319,9 +319,9 @@
     "status": "finished",
     "rating": 3,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-02-10",
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Welcome to Adulting",
     "authors": [
       "Jonathan Pokluda"
@@ -382,9 +382,9 @@
     "status": "finished",
     "rating": 4,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-02-07",
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Prayer",
     "authors": [
       "Timothy J. Keller"
@@ -425,9 +425,9 @@
     "status": "finished",
     "rating": 3,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-03-04",
     "createdAt": "2026-10-13T02:26:42.820Z",
-    "updatedAt": "2026-10-13T02:26:42.820Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "12 Ways Your Phone is Changing You",
     "authors": [
       "Tony Reinke"
@@ -530,9 +530,9 @@
     "status": "finished",
     "rating": null,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-12-11",
     "createdAt": "2026-12-03T19:54:00.000Z",
-    "updatedAt": "2026-12-03T19:54:00.000Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Get to Work: Seeing Your Daily Grind as God's Good Gift",
     "authors": [
       "Jonny Ardavanis"
@@ -548,12 +548,12 @@
   },
   {
     "id": 27,
-    "status": "want_to_read",
+    "status": "finished",
     "rating": null,
     "startDate": null,
-    "finishDate": null,
+    "finishDate": "2026-12-14",
     "createdAt": "2026-12-03T19:54:00.000Z",
-    "updatedAt": "2026-12-15T23:10:04.047Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
     "authors": [
       "Ray Ortlund"
@@ -591,9 +591,9 @@
     "status": "finished",
     "rating": null,
     "startDate": null,
-    "finishDate": "2026-12-07",
+    "finishDate": "2026-02-08",
     "createdAt": "2026-12-07T07:52:00.000Z",
-    "updatedAt": "2026-12-07T07:52:00.000Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "A Diary of Private Prayer",
     "authors": [
       "John Baillie"
@@ -864,10 +864,10 @@
     "id": 42,
     "status": "finished",
     "rating": null,
-    "startDate": null,
-    "finishDate": "2026-12-23",
+    "startDate": "2026-12-15",
+    "finishDate": "2026-12-17",
     "createdAt": "2026-12-15T23:10:05.714Z",
-    "updatedAt": "2026-12-23T21:29:04.321Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "The #1 Lawyer",
     "authors": [
       "James Patterson",
@@ -886,10 +886,10 @@
     "id": 43,
     "status": "finished",
     "rating": null,
-    "startDate": null,
-    "finishDate": "2026-12-23",
+    "startDate": "2026-12-18",
+    "finishDate": "2026-12-22",
     "createdAt": "2026-12-23T21:29:04.321Z",
-    "updatedAt": "2026-12-23T21:29:04.321Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Theo of Golden",
     "authors": [
       "Allen Levi"
@@ -947,12 +947,12 @@
   },
   {
     "id": 46,
-    "status": "in_progress",
+    "status": "finished",
     "rating": null,
-    "startDate": "2026-12-24",
-    "finishDate": null,
+    "startDate": "2026-12-25",
+    "finishDate": "2026-12-27",
     "createdAt": "2026-12-25T07:02:09.822Z",
-    "updatedAt": "2026-12-25T07:02:09.822Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
     "title": "Golden Son",
     "authors": [
       "Pierce Brown"
@@ -965,5 +965,299 @@
     "isbn": "9780345539816",
     "year": 2015,
     "pages": 464
+  },
+  {
+    "id": 47,
+    "status": "in_progress",
+    "rating": null,
+    "startDate": "2026-12-28",
+    "finishDate": null,
+    "createdAt": "2026-12-30T20:10:22.587Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Morning Star",
+    "authors": [
+      "Pierce Brown"
+    ],
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9780345539854",
+    "coverCachedPath": "/books/covers/isbn-9780345539854.jpg",
+    "spineColor": "#050916",
+    "source": "openlibrary",
+    "sourceId": "OL19650409W",
+    "isbn": "9780345539854",
+    "year": 2016,
+    "pages": 544
+  },
+  {
+    "id": 48,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-16T22:26:40Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "The Case for Christ",
+    "authors": [
+      "Lee Strobel"
+    ],
+    "coverUrl": "https://i.harperapps.com/hcanz/covers/9780310345862/y648.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780310345862.jpg",
+    "spineColor": "#a15e55",
+    "source": "openlibrary",
+    "sourceId": "OL1827654W",
+    "isbn": "9780310345862",
+    "year": 1998,
+    "pages": 336
+  },
+  {
+    "id": 49,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-20T23:04:36Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Rising Thunder",
+    "authors": [
+      "Neal Shusterman"
+    ],
+    "coverUrl": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781665972086/rising-thunder-9781665972086_hr.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781665972086.jpg",
+    "spineColor": "#0837ad",
+    "source": "openlibrary",
+    "sourceId": "OL45968266W",
+    "isbn": "9781665972086",
+    "year": 2026,
+    "pages": 560
+  },
+  {
+    "id": 50,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-24T04:54:16Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Earth Abides",
+    "authors": [
+      "George R. Stewart"
+    ],
+    "coverUrl": "https://i.harperapps.com/hcanz/covers/9780547593708/y648.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780547593708.jpg",
+    "spineColor": "#ec2027",
+    "source": "openlibrary",
+    "sourceId": "OL2321336W",
+    "isbn": "9780547593708",
+    "year": 1949,
+    "pages": 448
+  },
+  {
+    "id": 51,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-24T05:20:38Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "The Reason for God",
+    "authors": [
+      "Timothy Keller"
+    ],
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9780525950493",
+    "coverCachedPath": "/books/covers/isbn-9780525950493.jpg",
+    "spineColor": "#f8f8f8",
+    "source": "openlibrary",
+    "sourceId": "OL2674787W",
+    "isbn": "9780525950493",
+    "year": 2008,
+    "pages": 291
+  },
+  {
+    "id": 52,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-24T07:33:00Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "The Problem of Pain",
+    "authors": [
+      "C. S. Lewis"
+    ],
+    "coverUrl": "https://i.harperapps.com/hcanz/covers/9780061947643/y648.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780061947643.jpg",
+    "spineColor": "#119c92",
+    "source": "openlibrary",
+    "sourceId": "OL71167W",
+    "isbn": "9780061947643",
+    "year": 1940,
+    "pages": 162
+  },
+  {
+    "id": 53,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-24T08:02:26Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Praying Like Monks, Living Like Fools",
+    "authors": [
+      "Tyler Staton"
+    ],
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication112/v4/ef/b7/da/efb7da12-e739-f68e-5b1d-f7b8855c4264/9780310365365.jpg/800x1200bb.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780310365365.jpg",
+    "spineColor": "#e4dbcc",
+    "source": "openlibrary",
+    "sourceId": "OL27805199W",
+    "isbn": "9780310365365",
+    "year": 2022,
+    "pages": 272
+  },
+  {
+    "id": 54,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-24T22:46:41Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Gentle and Lowly",
+    "authors": [
+      "Dane Ortlund"
+    ],
+    "coverUrl": "https://cdn.shopify.com/s/files/1/0571/9926/3793/files/9781433566134.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781433566134.jpg",
+    "spineColor": "#dadbd5",
+    "source": "openlibrary",
+    "sourceId": "OL25887280W",
+    "isbn": "9781433566134",
+    "year": 2020,
+    "pages": 224
+  },
+  {
+    "id": 55,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-25T16:19:24Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Jesus the King",
+    "authors": [
+      "Timothy Keller"
+    ],
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9781594486661",
+    "coverCachedPath": "/books/covers/isbn-9781594486661.jpg",
+    "spineColor": "#eef3f5",
+    "source": "openlibrary",
+    "sourceId": "OL17100251W",
+    "isbn": "9781594486661",
+    "year": 2013,
+    "pages": 304
+  },
+  {
+    "id": 56,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-25T20:40:28Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "The Pursuit of Christian Maturity",
+    "authors": [
+      "A. W. Tozer"
+    ],
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/24/77/5c/24775c8d-d00a-5846-9a12-e492df3a7653/9781493446650.jpg/800x1200bb.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781493446650.jpg",
+    "spineColor": "#59564f",
+    "source": "openlibrary",
+    "sourceId": "OL38035172W",
+    "isbn": "9781493446650",
+    "year": 2024,
+    "pages": 192
+  },
+  {
+    "id": 57,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-26T06:22:49Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "A Gentleman in Moscow",
+    "authors": [
+      "Amor Towles"
+    ],
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9780143110439",
+    "coverCachedPath": "/books/covers/isbn-9780143110439.jpg",
+    "spineColor": "#131522",
+    "source": "openlibrary",
+    "sourceId": "OL17797130W",
+    "isbn": "9780143110439",
+    "year": 2016,
+    "pages": 472
+  },
+  {
+    "id": 58,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-26T06:22:49Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "East of Eden",
+    "authors": [
+      "John Steinbeck"
+    ],
+    "coverUrl": "https://images.penguinrandomhouse.com/cover/700jpg/9780140186390",
+    "coverCachedPath": "/books/covers/isbn-9780140186390.jpg",
+    "spineColor": "#0e100d",
+    "source": "openlibrary",
+    "sourceId": "OL23166W",
+    "isbn": "9780140186390",
+    "year": 1952,
+    "pages": 602
+  },
+  {
+    "id": 59,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-26T06:22:50Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Till We Have Faces",
+    "authors": [
+      "C. S. Lewis"
+    ],
+    "coverUrl": "https://i.harperapps.com/hcanz/covers/9780062565419/y648.jpg",
+    "coverCachedPath": "/books/covers/isbn-9780062565419.jpg",
+    "spineColor": "#ec505a",
+    "source": "openlibrary",
+    "sourceId": "OL71162W",
+    "isbn": "9780062565419",
+    "year": 1956,
+    "pages": 368
+  },
+  {
+    "id": 60,
+    "status": "want_to_read",
+    "rating": null,
+    "startDate": null,
+    "finishDate": null,
+    "createdAt": "2026-12-29T01:23:35Z",
+    "updatedAt": "2026-12-30T20:10:22.587Z",
+    "title": "Saint",
+    "authors": [
+      "Ted Dekker"
+    ],
+    "coverUrl": "https://covers.openlibrary.org/b/id/7254658.jpg",
+    "coverCachedPath": "/books/covers/isbn-9781595540065.jpg",
+    "spineColor": "#120908",
+    "source": "openlibrary",
+    "sourceId": "OL5705779W",
+    "isbn": "9781595540065",
+    "year": 2006,
+    "pages": 400
   }
 ]
