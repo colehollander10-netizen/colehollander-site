@@ -16,3 +16,11 @@ This site has visitors but no user data or accounts, so no change needs to keep 
 - Update the README and comments in the same change, so they never contradict the code.
 - After the change, delete the code, files, and assets it made unused. If you are not sure something is unused, ask.
 - Before you say done, run `npm run lint` and `npm run build` and read the output. Report what you deleted and which checks you ran. Say if you did not run one.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
