@@ -14,11 +14,9 @@ Content lives in `src/app/page.tsx`. The Order Desk mark in `public/` comes from
 
 ## Homepage
 
-A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. Snow falls behind the page all winter (December through February), and whenever it is snowing in Boise; the rest of the year, rain in Boise shows as a light rain streak field. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews (rain only outside winter). The logic lives in `src/lib/weather.ts`.
+A muted line under the name shows the live temperature and conditions in Boise, from [Open-Meteo](https://open-meteo.com/), cached for about 10 minutes. Snow falls behind the page all winter (December through February), and whenever it is snowing in Boise; the rest of the year, rain in Boise shows as a light rain streak field. Both pause when the tab is hidden, and neither is shown when the visitor prefers reduced motion. `?snow=1` and `?rain=1` force each effect on, for previews (rain only outside winter). The weather logic lives in `src/lib/weather.ts` and the winter months in `src/lib/season.ts`.
 
 Link previews and search: each page's title and description fill its own preview (`src/app/layout.tsx`), the homepage carries schema.org Person data, and `sitemap.ts` and `robots.ts` list the two pages. `not-found.tsx` is the 404 page.
-
-From December 1 through New Year's Day the site is decorated: string lights along the top of every page, a Santa hat on the portrait (`src/components/holiday.tsx`), and a hat and a wrapped gift for Otto. The dates live in `src/lib/season.ts` and are read in the visitor's browser, so the decorations come down on their own.
 
 The site has one light theme, whatever the visitor's system setting.
 

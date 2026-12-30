@@ -91,13 +91,6 @@
   }
 }
 
-/* The holiday string lights. */
-@keyframes twinkle {
-  50% {
-    opacity: 0.45;
-  }
-}
-
 /* A book moving between the homepage strip and the shelf on /books. */
 ::view-transition-group(.book) {
   animation-duration: 550ms;

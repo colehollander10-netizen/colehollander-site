@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { StringLights } from "@/components/holiday";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,7 +27,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} antialiased`}>
       <body>
-        <StringLights />
         {children}
         <Analytics />
       </body>

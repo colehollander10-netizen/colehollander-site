@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { BoiseStateLink } from "@/components/boise-state-link";
-import { SantaHat } from "@/components/holiday";
 import { OrderDeskLink } from "@/components/order-desk-link";
 import { Portrait } from "@/components/portrait";
 import { Profiles } from "@/components/profiles";
@@ -61,9 +60,8 @@ export default async function Home() {
         rainIntensity={weather?.rainIntensity ?? null}
       />
       <header className={reveal}>
-        <div className="relative mb-8 w-fit">
+        <div className="mb-8">
           <Portrait />
-          <SantaHat className="absolute -top-[26px] left-[6px] w-[84px] -rotate-3" />
         </div>
         <h1 className="-ml-[0.04em] text-[clamp(2.5rem,11vw,3.75rem)] leading-[0.95] font-light tracking-[-0.045em]">
           Cole Hollander
