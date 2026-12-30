@@ -149,20 +149,27 @@ describe("the seeded shelf", () => {
   const titles = (status: Book["status"]) => shelfBooks(books, status).map((b) => b.title);
 
   it("puts dated books first, then the newest undated ones before the tracker list", () => {
-    expect(titles("finished").slice(0, 4)).toEqual([
+    expect(titles("finished").slice(0, 13)).toEqual([
+      "Golden Son",
       "Red Rising",
       "Theo of Golden",
       "The #1 Lawyer",
-      "A Diary of Private Prayer",
-    ]);
-    expect(titles("finished").slice(15, 20)).toEqual([
+      "Eat, Drink, and Be Merry: A Gospel Call to Bold Enjoyment",
       "Get to Work: Seeing Your Daily Grind as God's Good Gift",
-      "The Simple Path to Wealth",
+      "Heaven's Wager",
       "12 Ways Your Phone is Changing You",
-      "Stand Firm and Act Like Men",
+      "Welcome to Adulting",
+      "A Diary of Private Prayer",
       "Prayer",
+      "Bible Translations for Everyone",
+      "Deep Work",
     ]);
-    expect(titles("in_progress")).toEqual(["Golden Son", "The Knowledge of the Holy", "The Bible"]);
+    expect(titles("finished").slice(22, 25)).toEqual([
+      "The Complete Sherlock Holmes Collection",
+      "The Simple Path to Wealth",
+      "Stand Firm and Act Like Men",
+    ]);
+    expect(titles("in_progress")).toEqual(["Morning Star", "The Knowledge of the Holy", "The Bible"]);
   });
 });
 
